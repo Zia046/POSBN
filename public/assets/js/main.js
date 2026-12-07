@@ -186,142 +186,168 @@
   /* ---------- public comments, ratings, reactions and replies ---------- */
   var cForm = $('[data-comment-form]'), cList = $('[data-comment-list]');
   if (cForm && cList) {
-    var API = '/api/comments', OWNER = 'bn_owner_key';
-    var ownerKey = ''; try { ownerKey = localStorage.getItem(OWNER) || ''; } catch (e) {}
+    var API = '/api/comments', page = 1, busyReact = false;
     var rating = 0, cStatus = $('.form-status', cForm), cSubmit = $('button[type="submit"]', cForm);
-    var stars = $$('.cm-star', cForm), rateText = $('[data-rate-text]', cForm);
+    var stars = $$('.cm-star', cForm), rateText = $('[data-rate-text]', cForm), rateClear = $('[data-rate-clear]', cForm);
+    var moreBtn = $('[data-load-more]');
     var labels = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
     var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
-    var cSay = function (box, cls, text) { box.hidden = false; box.className = 'form-status ' + cls; box.textContent = text; };
-    var starStr = function (n) { var r = Math.round(n); return '★★★★★'.slice(0, r) + '☆☆☆☆☆'.slice(0, 5 - r); };
-    var ago = function (t) {
-      var s = Math.max(1, Math.round((Date.now() - t) / 1000));
-      if (s < 60) return 'just now'; if (s < 3600) return Math.round(s / 60) + ' min ago';
-      if (s < 86400) return Math.round(s / 3600) + ' h ago'; if (s < 604800) return Math.round(s / 86400) + ' d ago';
-      return new Date(t).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    var say = function (box, cls, text) { box.hidden = false; box.className = 'form-status ' + cls; box.textContent = text; };
+    var uid = function () { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); };
+    var starStr = function (n) { n = Math.max(0, Math.min(5, Math.round(n))); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); };
+    var starsEl = function (n, cls) {
+      var w = el('span', 'cm-stars ' + (cls || '')); w.setAttribute('role', 'img'); w.setAttribute('aria-label', n + ' out of 5 stars');
+      for (var i = 1; i <= 5; i++) w.appendChild(el('span', i <= n ? 'on' : 'off', i <= n ? '★' : '☆'));
+      return w;
     };
+    var when = function (t) {
+      var d = new Date(t);
+      return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    };
+    var mobileOk = function (m) { return /^\+?\d{10,15}$/.test(m.replace(/[\s\-().]/g, '')); };
+    var emailOk = function (e) { return /^[^\s@<>()]{1,64}@[^\s@<>()]+\.[A-Za-z]{2,24}$/.test(e); };
+    /* returns an error message or '' */
+    var checkVisitor = function (name, mobile, email, text, what) {
+      if (name.length < 2) return 'Please enter your name.';
+      if (!mobile && !email) return 'Please provide at least one contact detail: Mobile Number or Email Address.';
+      if (mobile && !mobileOk(mobile)) return 'Please enter a valid mobile number (for example 03001234567 or +923001234567).';
+      if (email && !emailOk(email)) return 'Please enter a valid email address (for example name@gmail.com).';
+      if (text.length < 2) return 'Please write a ' + what + '.';
+      return '';
+    };
+    var saved = function (k) { try { return localStorage.getItem('bn_c_' + k) || ''; } catch (e) { return ''; } };
+    var remember = function (n, m, e) { try { localStorage.setItem('bn_c_name', n); localStorage.setItem('bn_c_mobile', m); localStorage.setItem('bn_c_email', e); } catch (x) {} };
+    $('#c-name').value = saved('name'); $('#c-mobile').value = saved('mobile'); $('#c-email').value = saved('email');
+
     var setRating = function (n) {
       rating = n;
       stars.forEach(function (b, i) { b.classList.toggle('on', i < n); b.setAttribute('aria-checked', i + 1 === n ? 'true' : 'false'); });
       rateText.textContent = n ? n + ' / 5 – ' + labels[n] : 'Tap a star';
+      rateClear.hidden = !n;
     };
     stars.forEach(function (b) { b.addEventListener('click', function () { setRating(+b.getAttribute('data-star')); }); });
-    var applyOwner = function () {
-      var on = !!ownerKey;
-      $('[data-name-field]', cForm).hidden = on; $('[data-rating-field]', cForm).hidden = on;
-      var ob = $('[data-owner-login]'); if (ob) ob.textContent = on ? 'Owner mode on (log out)' : 'Owner login';
-    };
-    var api = function (body) {
-      if (ownerKey) body.ownerKey = ownerKey;
+    rateClear.addEventListener('click', function () { setRating(0); });
+
+    var post = function (body) {
+      body.page = page;
       return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.'); return d; }); });
     };
-    var rememberName = function (n) { try { localStorage.setItem('bn_comment_name', n); } catch (e) {} };
-    try { $('#c-name').value = localStorage.getItem('bn_comment_name') || ''; } catch (e) {}
 
-    var reactBar = function (item, isReply) {
+    var reactBar = function (item, isReply, card) {
       var bar = el('div', 'cm-actions');
       [['like', '👍', 'Like'], ['dislike', '👎', 'Dislike']].forEach(function (k) {
-        var b = el('button', 'cm-react' + (item.mine === k[0] ? ' on' : ''));
-        b.type = 'button'; b.setAttribute('aria-pressed', item.mine === k[0] ? 'true' : 'false'); b.setAttribute('aria-label', k[2]);
-        b.appendChild(el('span', null, k[1])); b.appendChild(el('span', null, String(k[0] === 'like' ? item.likes : item.dislikes)));
+        var on = item.mine === k[0];
+        var b = el('button', 'cm-react' + (on ? ' on' : '')); b.type = 'button';
+        b.setAttribute('aria-pressed', on ? 'true' : 'false'); b.title = on ? 'Remove your ' + k[2].toLowerCase() : k[2];
+        b.appendChild(el('span', 'cm-emoji', k[1])); b.appendChild(el('span', 'cm-label', k[2]));
+        b.appendChild(el('span', 'cm-num', String(k[0] === 'like' ? item.likes : item.dislikes)));
         b.addEventListener('click', function () {
-          b.disabled = true;
-          api({ action: 'react', id: item.id, value: item.mine === k[0] ? 'none' : k[0] }).then(render).catch(function (e) { alert(e.message); b.disabled = false; });
+          if (busyReact) return; busyReact = true; b.disabled = true;
+          post({ action: 'react', id: item.id, value: on ? 'none' : k[0] }).then(render)
+            .catch(function (e) { alert(e.message); }).then(function () { busyReact = false; b.disabled = false; });
         });
         bar.appendChild(b);
       });
       if (!isReply) {
-        var rb = el('button', 'cm-reply-btn', 'Reply'); rb.type = 'button';
-        rb.addEventListener('click', function () { var f = bar.parentNode.querySelector('.cm-reply-form'); f.hidden = !f.hidden; if (!f.hidden) (f.querySelector('input:not([hidden])') || f.querySelector('textarea')).focus(); });
+        var rb = el('button', 'cm-reply-btn', '↩ Reply'); rb.type = 'button';
+        rb.addEventListener('click', function () { var f = card.querySelector('.cm-reply-form'); f.hidden = !f.hidden; if (!f.hidden) f.querySelector('textarea').focus(); });
         bar.appendChild(rb);
-      }
-      if (ownerKey) {
-        var db = el('button', 'cm-del', 'Delete'); db.type = 'button';
-        db.addEventListener('click', function () { if (confirm('Delete this ' + (isReply ? 'reply' : 'comment') + ' permanently?')) api({ action: 'delete', id: item.id }).then(render).catch(function (e) { alert(e.message); }); });
-        bar.appendChild(db);
       }
       return bar;
     };
-    var who = function (item) {
+    var head = function (item) {
       var h = el('div', 'cm-who');
-      var av = el('span', 'cm-avatar' + (item.owner ? ' owner' : ''), (item.name || '?').charAt(0).toUpperCase());
-      h.appendChild(av);
+      h.appendChild(el('span', 'cm-avatar' + (item.official ? ' official' : ''), item.official ? 'BN' : (item.name || '?').charAt(0).toUpperCase()));
       var nm = el('div'); var line = el('strong', null, item.name);
-      if (item.owner) line.appendChild(el('span', 'cm-badge', 'Owner'));
-      nm.appendChild(line); nm.appendChild(el('span', 'cm-time', ago(item.createdAt)));
+      if (item.official) line.appendChild(el('span', 'cm-badge', '✔ Official Response'));
+      nm.appendChild(line); nm.appendChild(el('span', 'cm-time', when(item.createdAt)));
       h.appendChild(nm);
-      if (item.rating) h.appendChild(el('span', 'cm-stars', starStr(item.rating)));
+      if (item.rating) h.appendChild(starsEl(item.rating));
       return h;
     };
     var replyForm = function (c) {
       var f = el('form', 'cm-reply-form'); f.hidden = true; f.noValidate = true;
-      var name = el('input'); name.placeholder = 'Your name'; name.maxLength = 60; name.hidden = !!ownerKey;
-      try { name.value = localStorage.getItem('bn_comment_name') || ''; } catch (e) {}
-      var txt = el('textarea'); txt.rows = 2; txt.maxLength = 1000; txt.placeholder = 'Write a reply…';
-      var row = el('div', 'cm-reply-row'); var send = el('button', 'btn btn-primary', 'Post Reply'); send.type = 'submit';
-      var st = el('div', 'form-status'); st.hidden = true;
-      row.appendChild(send); f.appendChild(name); f.appendChild(txt); f.appendChild(row); f.appendChild(st);
+      var mk = function (type, ph, max, val) { var i = el('input'); i.type = type; i.placeholder = ph; i.maxLength = max; i.value = val; return i; };
+      var name = mk('text', 'Name *', 60, saved('name'));
+      var mob = mk('tel', 'Mobile Number', 25, saved('mobile')), em = mk('email', 'Email Address', 120, saved('email'));
+      var grid = el('div', 'cm-reply-grid'); grid.appendChild(mob); grid.appendChild(em);
+      var note = el('p', 'cm-note small', 'Please provide at least one contact detail: Mobile Number or Email Address. It is never shown publicly.');
+      var txt = el('textarea'); txt.rows = 3; txt.maxLength = 1000; txt.placeholder = 'Write a reply…';
+      var row = el('div', 'cm-reply-row'); var cancel = el('button', 'btn btn-ghost', 'Cancel'); cancel.type = 'button';
+      var send = el('button', 'btn btn-primary', 'Post Reply'); send.type = 'submit';
+      cancel.addEventListener('click', function () { f.hidden = true; });
+      var st = el('div', 'form-status'); st.hidden = true; st.setAttribute('role', 'status');
+      row.appendChild(cancel); row.appendChild(send);
+      [name, grid, note, txt, row, st].forEach(function (n) { f.appendChild(n); });
+      var clientId = uid();
       f.addEventListener('submit', function (e) {
         e.preventDefault();
-        if (!ownerKey && !name.value.trim()) { cSay(st, 'err', 'Please enter your name.'); name.focus(); return; }
-        if (txt.value.trim().length < 2) { cSay(st, 'err', 'Please write a reply.'); txt.focus(); return; }
-        send.disabled = true;
-        api({ action: 'reply', parentId: c.id, name: name.value, text: txt.value })
-          .then(function (d) { rememberName(name.value.trim()); render(d); })
-          .catch(function (er) { cSay(st, 'err', er.message); send.disabled = false; });
+        if (send.disabled) return;
+        var v = { n: name.value.trim(), m: mob.value.trim(), e: em.value.trim(), t: txt.value.trim() };
+        var err = checkVisitor(v.n, v.m, v.e, v.t, 'reply');
+        if (err) { say(st, 'err', err); return; }
+        send.disabled = true; send.classList.add('loading'); say(st, 'ok', 'Posting…');
+        post({ action: 'reply', parentId: c.id, name: v.n, mobile: v.m, email: v.e, text: v.t, clientId: clientId })
+          .then(function (d) { remember(v.n, v.m, v.e); render(d); var card = document.getElementById('c-' + c.id); if (card) card.scrollIntoView({ block: 'nearest' }); })
+          .catch(function (er) { say(st, 'err', er.message); send.disabled = false; send.classList.remove('loading'); });
       });
       return f;
     };
     function render(d) {
       var s = d.summary || { average: 0, count: 0 };
       var sum = $('[data-summary]');
-      $('.cm-avg', sum).textContent = s.count ? s.average.toFixed(1) : '–';
+      $('.cm-avg', sum).textContent = s.count ? s.average.toFixed(1) : '0.0';
       $('.cm-stars', sum).textContent = starStr(s.average || 0);
-      $('.cm-count', sum).textContent = s.count + (s.count === 1 ? ' rating' : ' ratings');
+      $('.cm-count', sum).textContent = 'Based on ' + s.count + (s.count === 1 ? ' rating' : ' ratings');
+      var open = {}; $$('.cm-reply-form', cList).forEach(function (f) { if (!f.hidden) open[f.parentNode.id] = true; });
       cList.innerHTML = '';
-      if (!d.comments || !d.comments.length) { cList.appendChild(el('p', 'cm-empty', 'No comments yet. Be the first to post one!')); return; }
-      d.comments.forEach(function (c) {
-        var card = el('article', 'cm-item'); card.id = 'c-' + c.id;
-        card.appendChild(who(c)); card.appendChild(el('p', 'cm-text', c.text)); card.appendChild(reactBar(c, false));
+      if (!d.comments || !d.comments.length) { cList.appendChild(el('p', 'cm-empty', 'No comments yet. Be the first to post one!')); }
+      (d.comments || []).forEach(function (c) {
+        var card = el('article', 'cm-item' + (c.official ? ' official' : '')); card.id = 'c-' + c.id;
+        card.appendChild(head(c)); card.appendChild(el('p', 'cm-text', c.text)); card.appendChild(reactBar(c, false, card));
         if (c.replies && c.replies.length) {
           var rl = el('div', 'cm-replies');
-          c.replies.forEach(function (r) { var ri = el('div', 'cm-reply'); ri.appendChild(who(r)); ri.appendChild(el('p', 'cm-text', r.text)); ri.appendChild(reactBar(r, true)); rl.appendChild(ri); });
+          c.replies.forEach(function (r) {
+            var ri = el('div', 'cm-reply' + (r.official ? ' official' : '')); ri.id = 'c-' + r.id;
+            ri.appendChild(head(r)); ri.appendChild(el('p', 'cm-text', r.text)); ri.appendChild(reactBar(r, true, card)); rl.appendChild(ri);
+          });
           card.appendChild(rl);
         }
-        card.appendChild(replyForm(c));
+        var rf = replyForm(c); if (open[card.id]) rf.hidden = false; card.appendChild(rf);
         cList.appendChild(card);
       });
+      moreBtn.hidden = !d.hasMore;
+      moreBtn.textContent = 'Load more comments (' + (d.total - (d.comments || []).length) + ' more)';
     }
-    var loadComments = function () {
-      fetch(API, { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(render)
+    var load = function () {
+      return fetch(API + '?page=' + page, { headers: { Accept: 'application/json' } })
+        .then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(render)
         .catch(function () { cList.innerHTML = ''; cList.appendChild(el('p', 'cm-empty', 'Comments could not be loaded right now. Please refresh the page.')); });
     };
+    moreBtn.addEventListener('click', function () { page++; moreBtn.disabled = true; load().then(function () { moreBtn.disabled = false; }); });
+
+    var formId = uid();
     cForm.addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = $('#c-name').value.trim(), text = $('#c-text').value.trim();
-      if (!ownerKey && !name) { cSay(cStatus, 'err', 'Please enter your name.'); $('#c-name').focus(); return; }
-      if (!ownerKey && !rating) { cSay(cStatus, 'err', 'Please give a rating from 1 to 5 stars.'); return; }
-      if (text.length < 2) { cSay(cStatus, 'err', 'Please write a comment.'); $('#c-text').focus(); return; }
-      cSubmit.disabled = true; cSubmit.classList.add('loading'); cSay(cStatus, 'ok', 'Posting…');
-      api({ action: 'comment', name: name, rating: rating, text: text, website: cForm.website.value })
+      if (cSubmit.disabled) return;
+      var v = { n: $('#c-name').value.trim(), m: $('#c-mobile').value.trim(), e: $('#c-email').value.trim(), t: $('#c-text').value.trim() };
+      var err = checkVisitor(v.n, v.m, v.e, v.t, 'comment');
+      $('#c-mobile').classList.toggle('invalid', /contact|mobile/.test(err)); $('#c-email').classList.toggle('invalid', /contact|email/.test(err));
+      $('#c-name').classList.toggle('invalid', /name/.test(err)); $('#c-text').classList.toggle('invalid', /comment\./.test(err));
+      if (err) { say(cStatus, 'err', err); return; }
+      cSubmit.disabled = true; cSubmit.classList.add('loading'); say(cStatus, 'ok', 'Posting your comment…');
+      page = 1;
+      post({ action: 'comment', name: v.n, mobile: v.m, email: v.e, rating: rating || null, text: v.t, website: cForm.website.value, clientId: formId })
         .then(function (d) {
-          rememberName(name); $('#c-text').value = ''; setRating(0); render(d);
-          cSay(cStatus, 'ok', 'Thank you! Your comment has been posted.');
+          remember(v.n, v.m, v.e); $('#c-text').value = ''; setRating(0); formId = uid(); render(d);
+          say(cStatus, 'ok', 'Your comment has been published successfully.');
           var sec = $('#comments'); if (sec) sec.scrollIntoView({ behavior: 'smooth' });
         })
-        .catch(function (er) { cSay(cStatus, 'err', er.message); })
+        .catch(function (er) { say(cStatus, 'err', er.message); })
         .then(function () { cSubmit.disabled = false; cSubmit.classList.remove('loading'); });
     });
-    var ob = $('[data-owner-login]');
-    if (ob) ob.addEventListener('click', function () {
-      if (ownerKey) { ownerKey = ''; try { localStorage.removeItem(OWNER); } catch (e) {} applyOwner(); loadComments(); return; }
-      var k = prompt('Enter the owner key'); if (!k) return;
-      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'checkOwner', ownerKey: k.trim() }) })
-        .then(function (r) { if (!r.ok) throw new Error(); ownerKey = k.trim(); try { localStorage.setItem(OWNER, ownerKey); } catch (e) {} applyOwner(); loadComments(); })
-        .catch(function () { alert('Wrong owner key.'); });
-    });
-    applyOwner(); loadComments();
+    load();
   }
 
   /* ---------- analytics events (only if Google Analytics is configured) ---------- */

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comments &amp; Reviews · Admin · Burhan Nexus</title>
+<link rel="icon" href="/assets/img/favicon.png">
+<style>
+  :root{--bg:#0b1220;--panel:#111a2e;--panel2:#16213a;--line:#24314f;--text:#e6ecf7;--muted:#93a3c0;--blue:#2f7bff;--red:#e53945;--green:#22c55e;--amber:#f59e0b}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+  a{color:#7fb0ff}
+  button,.btn{font:inherit;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 13px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  button:hover,.btn:hover{border-color:#3b4d75}
+  button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+  button.danger{background:transparent;border-color:#5a2430;color:#ff8a94}
+  button.small{padding:5px 10px;font-size:13px}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  input,textarea,select{width:100%;font:inherit;background:#0a1020;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:9px 10px}
+  textarea{min-height:70px;resize:vertical}
+  .hidden{display:none!important}
+  #login{max-width:420px;margin:10vh auto;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  #login img{height:54px;display:block;margin:0 auto 14px;background:#000;border-radius:10px;padding:6px 12px}
+  #login h1{font-size:20px;text-align:center;margin:0 0 8px}
+  #login p{color:var(--muted);font-size:14px;text-align:center}
+  .err{color:#ff8a94;margin-top:10px;font-size:14px}
+  header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:12px;padding:10px 18px;background:#0a0f1ccc;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header img{height:32px;background:#000;border-radius:6px;padding:2px 6px}
+  header .title{font-weight:700;margin-right:auto}
+  .badge{background:var(--red);color:#fff;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700;margin-left:4px}
+  nav.tabs{display:flex;gap:6px}
+  nav.tabs button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  .wrap{max-width:1050px;margin:0 auto;padding:18px}
+  .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px}
+  .stat b{display:block;font-size:24px;margin-top:4px}
+  .stat span{color:var(--muted);font-size:13px}
+  .stars{color:var(--amber);letter-spacing:1px;white-space:nowrap}
+  .stars span{color:var(--amber)}
+  .stars span.off{color:#3b4d75}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .toolbar input{flex:1;min-width:180px}
+  .toolbar select{width:auto}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .card.unread{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+  .card.hiddenc{opacity:.6}
+  .card.flash{animation:flash 1.6s}
+  @keyframes flash{0%{background:#1e3a8a}100%{background:var(--panel)}}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .row .name{font-weight:700}
+  .muted{color:var(--muted);font-size:13px}
+  .chip{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px solid var(--line)}
+  .chip.new{background:#1e3a8a;color:#bfdbfe;border-color:#1e3a8a}.chip.hid{background:#5a2430;color:#fecaca}.chip.res{background:#14532d;color:#86efac}.chip.off{background:#1769e0;color:#fff}
+  .text{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0;line-height:1.55}
+  .contact{display:flex;gap:14px;flex-wrap:wrap;background:#0a1020;border:1px dashed var(--line);border-radius:8px;padding:7px 10px;font-size:13px;margin-bottom:10px}
+  .contact span{color:var(--muted)}
+  .actions{display:flex;gap:6px;flex-wrap:wrap}
+  .replies{margin:12px 0 0 14px;padding-left:12px;border-left:2px solid var(--line)}
+  .reply{padding:8px 0;border-bottom:1px solid var(--line)}
+  .reply:last-child{border-bottom:0}
+  .replybox{margin-top:10px;display:grid;gap:8px}
+  .note{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+  .note .dot{width:10px;height:10px;border-radius:50%;background:var(--blue);margin-top:6px;flex:none}
+  .note.read .dot{background:transparent;border:1px solid var(--line)}
+  .note .body{flex:1;min-width:0}
+  .note .prev{color:#cbd5e1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  h3{margin:18px 0 10px;font-size:15px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111a2e;border:1px solid var(--line);padding:10px 16px;border-radius:10px;z-index:50;max-width:90vw}
+  @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.wrap{padding:12px}}
+</style>
+</head>
+<body>
+
+<section id="login">
+  <img src="/assets/img/logo.png" alt="Burhan Nexus">
+  <h1>Comments &amp; Reviews · Admin</h1>
+  <p>Enter your owner key to manage comments, ratings and notifications.</p>
+  <input type="password" id="keyInput" placeholder="Owner key" autocomplete="current-password">
+  <div style="margin-top:12px"><button class="primary" id="loginBtn" style="width:100%;justify-content:center">Login</button></div>
+  <div id="loginErr" class="err"></div>
+  <p style="margin-top:18px"><a href="/admin/">← Website admin panel</a></p>
+</section>
+
+<div id="app" class="hidden">
+  <header>
+    <img src="/assets/img/logo.png" alt="">
+    <span class="title">Comments &amp; Reviews</span>
+    <nav class="tabs">
+      <button data-tab="notes" class="active">Notifications <span id="unreadBadge" class="badge hidden">0</span></button>
+      <button data-tab="comments">All comments</button>
+    </nav>
+    <a class="btn" href="/contact/#comments" target="_blank" rel="noopener">View on site ↗</a>
+    <a class="btn" href="/admin/">Admin panel</a>
+    <button class="small" id="logoutBtn">Logout</button>
+  </header>
+
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat"><span>Average rating</span><b id="stAvg">–</b><span class="stars" id="stStars"></span></div>
+      <div class="stat"><span>Total ratings</span><b id="stRatings">0</b></div>
+      <div class="stat"><span>Total comments</span><b id="stComments">0</b></div>
+      <div class="stat"><span>Unread notifications</span><b id="stUnread">0</b></div>
+    </div>
+
+    <main id="tab-notes">
+      <div class="toolbar">
+        <button id="markAll" class="primary">Mark all as read</button>
+        <button id="notifyPerm">Enable browser alerts</button>
+        <span class="muted" id="lastSync"></span>
+      </div>
+      <h3>Unread</h3><div id="unreadList"></div>
+      <h3>Read</h3><div id="readList"></div>
+    </main>
+
+    <main id="tab-comments" class="hidden">
+      <div class="toolbar">
+        <input type="search" id="q" placeholder="Search by visitor name">
+        <select id="fRating"><option value="">All ratings</option><option value="5">★★★★★ 5</option><option value="4">★★★★ 4</option><option value="3">★★★ 3</option><option value="2">★★ 2</option><option value="1">★ 1</option><option value="none">No rating</option></select>
+        <select id="fStatus"><option value="">All statuses</option><option value="unread">Unread / new</option><option value="visible">Visible</option><option value="hidden">Hidden</option><option value="resolved">Resolved</option><option value="open">Not resolved</option></select>
+      </div>
+      <div id="commentList"></div>
+    </main>
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
+
+<script>
+(function () {
+  var API = '/api/comments', KEY = 'bn_owner_key';
+  var key = ''; try { key = localStorage.getItem(KEY) || ''; } catch (e) {}
+  var data = null, lastUnread = -1, openReply = {};
+  var $ = function (s, r) { return (r || document).querySelector(s); }, $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var el = function (t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+  var toast = function (m) { var t = $('#toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.add('hidden'); }, 2600); };
+  var when = function (t) { var d = new Date(t); return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); };
+  var starsEl = function (n) { var w = el('span', 'stars'); for (var i = 1; i <= 5; i++) w.appendChild(el('span', i <= n ? '' : 'off', i <= n ? '★' : '☆')); return w; };
+  var call = function (body) {
+    body.ownerKey = key;
+    return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || ('Error ' + r.status)); return d; }); });
+  };
+
+  function showApp(on) { $('#login').classList.toggle('hidden', on); $('#app').classList.toggle('hidden', !on); }
+  $('#loginBtn').onclick = function () {
+    var k = $('#keyInput').value.trim(); if (!k) return;
+    key = k;
+    call({ action: 'checkOwner' }).then(function () { try { localStorage.setItem(KEY, key); } catch (e) {} showApp(true); refresh(); })
+      .catch(function () { $('#loginErr').textContent = 'Wrong owner key.'; key = ''; });
+  };
+  $('#keyInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#loginBtn').click(); });
+  $('#logoutBtn').onclick = function () { try { localStorage.removeItem(KEY); } catch (e) {} key = ''; location.reload(); };
+  $$('nav.tabs button').forEach(function (b) {
+    b.onclick = function () { $$('nav.tabs button').forEach(function (x) { x.classList.toggle('active', x === b); }); $('#tab-notes').classList.toggle('hidden', b.dataset.tab !== 'notes'); $('#tab-comments').classList.toggle('hidden', b.dataset.tab !== 'comments'); };
+  });
+  var tab = function (name) { $('nav.tabs button[data-tab="' + name + '"]').click(); };
+
+  function refresh() {
+    return call({ action: 'adminList' }).then(apply).catch(function (e) {
+      if (/authorised|owner/i.test(e.message)) { showApp(false); $('#loginErr').textContent = 'Please log in again.'; }
+      else $('#lastSync').textContent = 'Could not refresh: ' + e.message;
+    });
+  }
+  function apply(d) {
+    data = d;
+    var s = d.summary;
+    $('#stAvg').textContent = s.count ? s.average.toFixed(1) + ' / 5' : '–';
+    $('#stStars').innerHTML = ''; $('#stStars').appendChild(starsEl(Math.round(s.average)));
+    $('#stRatings').textContent = s.count; $('#stComments').textContent = d.comments.length; $('#stUnread').textContent = d.unread;
+    $('#unreadBadge').textContent = d.unread; $('#unreadBadge').classList.toggle('hidden', !d.unread);
+    document.title = (d.unread ? '(' + d.unread + ') ' : '') + 'Comments & Reviews · Admin · Burhan Nexus';
+    if (lastUnread >= 0 && d.unread > lastUnread && window.Notification && Notification.permission === 'granted') {
+      var n = d.notifications.find(function (x) { return !x.read; });
+      if (n) new Notification('Burhan Nexus: new ' + n.type, { body: n.name + ': ' + n.preview, icon: '/assets/img/favicon.png' });
+    }
+    lastUnread = d.unread;
+    $('#lastSync').textContent = 'Updated ' + new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) + ' · refreshes every 20 s';
+    renderNotes(); renderComments();
+    if (location.hash.length > 1 && !apply.jumped) { apply.jumped = true; openComment(location.hash.slice(1)); }
+  }
+
+  function renderNotes() {
+    var u = $('#unreadList'), r = $('#readList'); u.innerHTML = ''; r.innerHTML = '';
+    data.notifications.forEach(function (n) {
+      var c = el('div', 'card note' + (n.read ? ' read' : ''));
+      c.appendChild(el('span', 'dot'));
+      var b = el('div', 'body');
+      var top = el('div', 'row');
+      top.appendChild(el('span', 'name', n.name));
+      top.appendChild(el('span', 'chip', n.type === 'reply' ? 'Reply' : n.type === 'rating' ? 'New rating' : 'New comment'));
+      if (n.rating) top.appendChild(starsEl(n.rating));
+      top.appendChild(el('span', 'muted', when(n.createdAt)));
+      b.appendChild(top); b.appendChild(el('div', 'prev', n.preview));
+      c.appendChild(b);
+      if (!n.read) { var mr = el('button', 'small', 'Mark read'); mr.onclick = function (e) { e.stopPropagation(); call({ action: 'markRead', ids: [n.id] }).then(apply); }; c.appendChild(mr); }
+      c.onclick = function () { if (!n.read) call({ action: 'markRead', ids: [n.id] }).then(apply); openComment(n.commentId); };
+      (n.read ? r : u).appendChild(c);
+    });
+    if (!u.children.length) u.appendChild(el('p', 'muted', 'No unread notifications.'));
+    if (!r.children.length) r.appendChild(el('p', 'muted', 'No read notifications yet.'));
+  }
+
+  function openComment(id) {
+    tab('comments'); $('#q').value = ''; $('#fRating').value = ''; $('#fStatus').value = ''; renderComments();
+    var c = document.getElementById('a-' + id); if (!c) { toast('This comment was deleted.'); return; }
+    c.scrollIntoView({ behavior: 'smooth', block: 'center' }); c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash');
+  }
+
+  function contactBox(ct) {
+    var box = el('div', 'contact');
+    if (!ct || (!ct.mobile && !ct.email)) { box.appendChild(el('span', null, 'No contact details (older comment).')); return box; }
+    if (ct.mobile) { var a = el('a', null, '📱 ' + ct.mobile); a.href = 'tel:' + ct.mobile.replace(/[^\d+]/g, ''); box.appendChild(a); var w = el('a', null, 'WhatsApp'); var d = ct.mobile.replace(/\D/g, ''); if (d[0] === '0') d = '92' + d.slice(1); w.href = 'https://wa.me/' + d; w.target = '_blank'; w.rel = 'noopener'; box.appendChild(w); }
+    if (ct.email) { var m = el('a', null, '✉ ' + ct.email); m.href = 'mailto:' + ct.email; box.appendChild(m); }
+    box.appendChild(el('span', null, 'Private — not shown on the website'));
+    return box;
+  }
+  function btn(text, cls, fn) { var b = el('button', 'small ' + (cls || ''), text); b.onclick = function () { b.disabled = true; Promise.resolve(fn()).then(function () { b.disabled = false; }, function (e) { b.disabled = false; toast(e.message); }); }; return b; }
+
+  function renderComments() {
+    if (!data) return;
+    var q = $('#q').value.trim().toLowerCase(), fr = $('#fRating').value, fs = $('#fStatus').value;
+    var unreadIds = {}; data.notifications.forEach(function (n) { if (!n.read) unreadIds[n.commentId] = true; });
+    var list = data.comments.filter(function (c) {
+      if (q && c.name.toLowerCase().indexOf(q) < 0 && !(c.replies || []).some(function (r) { return r.name.toLowerCase().indexOf(q) >= 0; })) return false;
+      if (fr === 'none' && c.rating) return false;
+      if (fr && fr !== 'none' && c.rating !== +fr) return false;
+      if (fs === 'unread' && !unreadIds[c.id] && c.read !== false) return false;
+      if (fs === 'visible' && c.hidden) return false;
+      if (fs === 'hidden' && !c.hidden) return false;
+      if (fs === 'resolved' && !c.resolved) return false;
+      if (fs === 'open' && c.resolved) return false;
+      return true;
+    });
+    var box = $('#commentList'); box.innerHTML = '';
+    if (!list.length) box.appendChild(el('p', 'muted', 'No comments match.'));
+    list.forEach(function (c) {
+      var isNew = unreadIds[c.id] || c.read === false;
+      var card = el('div', 'card' + (isNew ? ' unread' : '') + (c.hidden ? ' hiddenc' : '')); card.id = 'a-' + c.id;
+      var top = el('div', 'row');
+      top.appendChild(el('span', 'name', c.name));
+      if (c.owner) top.appendChild(el('span', 'chip off', 'Official'));
+      if (c.rating) top.appendChild(starsEl(c.rating)); else top.appendChild(el('span', 'muted', 'No rating'));
+      top.appendChild(el('span', 'muted', when(c.createdAt)));
+      if (isNew) top.appendChild(el('span', 'chip new', 'NEW'));
+      if (c.hidden) top.appendChild(el('span', 'chip hid', 'HIDDEN'));
+      if (c.resolved) top.appendChild(el('span', 'chip res', 'RESOLVED'));
+      top.appendChild(el('span', 'muted', '👍 ' + c.likes + '  👎 ' + c.dislikes));
+      card.appendChild(top);
+      card.appendChild(el('div', 'text', c.text));
+      if (!c.owner) card.appendChild(contactBox(c.contact));
+      var act = el('div', 'actions');
+      act.appendChild(btn('↩ Reply (Official Response)', 'primary', function () { openReply[c.id] = !openReply[c.id]; renderComments(); }));
+      act.appendChild(btn(c.hidden ? 'Unhide' : 'Hide', '', function () { return call({ action: 'setStatus', id: c.id, hidden: !c.hidden }).then(apply).then(function () { toast(c.hidden ? 'Comment visible again' : 'Comment hidden from the website'); }); }));
+      act.appendChild(btn(c.resolved ? 'Mark unresolved' : 'Mark resolved', '', function () { return call({ action: 'setStatus', id: c.id, resolved: !c.resolved }).then(apply); }));
+      if (isNew) act.appendChild(btn('Mark read', '', function () { return call({ action: 'markRead', commentId: c.id }).then(apply); }));
+      act.appendChild(btn('Delete', 'danger', function () { if (confirm('Delete this comment and all its replies permanently?')) return call({ action: 'delete', id: c.id }).then(apply).then(function () { toast('Deleted'); }); }));
+      card.appendChild(act);
+      if (openReply[c.id]) {
+        var rb = el('div', 'replybox'); var ta = el('textarea'); ta.placeholder = 'Write the official response (shown publicly as "Burhan Nexus – Official Response")'; ta.maxLength = 1000;
+        var send = btn('Post Official Response', 'primary', function () {
+          if (ta.value.trim().length < 2) { toast('Write a reply first'); return; }
+          return call({ action: 'reply', parentId: c.id, text: ta.value.trim(), clientId: 'adm-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) })
+            .then(function () { openReply[c.id] = false; return call({ action: 'markRead', commentId: c.id }); }).then(apply).then(function () { toast('Official response posted'); });
+        });
+        rb.appendChild(ta); rb.appendChild(send); card.appendChild(rb);
+      }
+      if (c.replies && c.replies.length) {
+        var rl = el('div', 'replies');
+        c.replies.forEach(function (r) {
+          var ri = el('div', 'reply' + (r.hidden ? ' hiddenc' : ''));
+          var t = el('div', 'row'); t.appendChild(el('span', 'name', r.name));
+          if (r.owner) t.appendChild(el('span', 'chip off', 'Official Response'));
+          t.appendChild(el('span', 'muted', when(r.createdAt))); if (r.hidden) t.appendChild(el('span', 'chip hid', 'HIDDEN'));
+          t.appendChild(el('span', 'muted', '👍 ' + r.likes + '  👎 ' + r.dislikes));
+          ri.appendChild(t); ri.appendChild(el('div', 'text', r.text));
+          if (!r.owner) ri.appendChild(contactBox(r.contact));
+          var ra = el('div', 'actions');
+          ra.appendChild(btn(r.hidden ? 'Unhide' : 'Hide', '', function () { return call({ action: 'setStatus', id: r.id, hidden: !r.hidden }).then(apply); }));
+          ra.appendChild(btn('Delete', 'danger', function () { if (confirm('Delete this reply permanently?')) return call({ action: 'delete', id: r.id }).then(apply); }));
+          ri.appendChild(ra); rl.appendChild(ri);
+        });
+        card.appendChild(rl);
+      }
+      box.appendChild(card);
+    });
+  }
+  ['#q', '#fRating', '#fStatus'].forEach(function (s) { $(s).addEventListener('input', renderComments); });
+  $('#markAll').onclick = function () { call({ action: 'markRead', all: true }).then(apply).then(function () { toast('All notifications marked as read'); }); };
+  $('#notifyPerm').onclick = function () {
+    if (!window.Notification) { toast('This browser does not support alerts.'); return; }
+    Notification.requestPermission().then(function (p) { toast(p === 'granted' ? 'Browser alerts enabled while this page is open' : 'Alerts were not allowed'); });
+  };
+  setInterval(function () { if (key && !document.hidden && !$('#app').classList.contains('hidden')) refresh(); }, 20000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden && key) refresh(); });
+
+  if (key) call({ action: 'checkOwner' }).then(function () { showApp(true); refresh(); }).catch(function () { showApp(false); });
+  else showApp(false);
+})();
+</script>
+</body>
+</html>

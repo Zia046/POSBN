@@ -1062,15 +1062,20 @@ ${pageHero({ eyebrow: 'Contact Us', title: 'Get in touch', text: 'Ask a question
     </div>
     <div class="card form-card reveal" id="post-comment">
       <h2>Post a comment</h2>
-      <p class="cm-sub">Share your feedback, ask a question or rate us. Comments are public and everyone can like, dislike and reply.</p>
+      <p class="cm-sub">Share your feedback, ask a question or rate us. Your name, comment and rating are public; everyone can like, dislike and reply.</p>
       <form class="cm-form" data-comment-form novalidate>
         <p class="hp" aria-hidden="true"><label>Do not fill this out <input name="website" tabindex="-1" autocomplete="off"></label></p>
-        <div class="field" data-name-field><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="60" required></div>
-        <div class="field" data-rating-field>
-          <label id="c-rate-l">Your rating</label>
-          <div class="cm-stars-input" role="radiogroup" aria-labelledby="c-rate-l">${[1, 2, 3, 4, 5].map((n) => html`<button type="button" class="cm-star" role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}" data-star="${n}">★</button>`)}<span class="cm-rate-text" data-rate-text>Tap a star</span></div>
+        <div class="field"><label for="c-name">Name <span class="req">*</span></label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="60" required></div>
+        <div class="field-row">
+          <div class="field"><label for="c-mobile">Mobile Number</label><input id="c-mobile" name="mobile" type="tel" inputmode="tel" autocomplete="tel" maxlength="25" placeholder="03XX XXXXXXX"></div>
+          <div class="field"><label for="c-email">Email Address</label><input id="c-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="name@example.com"></div>
         </div>
-        <div class="field"><label for="c-text">Comment</label><textarea id="c-text" name="text" rows="5" maxlength="1500" required></textarea></div>
+        <p class="cm-note">${icon('lock', { size: 16 })}<span>Please provide at least one contact detail: Mobile Number or Email Address. It is never shown publicly.</span></p>
+        <div class="field">
+          <label id="c-rate-l">Your rating <span class="opt">(optional)</span></label>
+          <div class="cm-stars-input" role="radiogroup" aria-labelledby="c-rate-l">${[1, 2, 3, 4, 5].map((n) => html`<button type="button" class="cm-star" role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}" data-star="${n}">★</button>`)}<span class="cm-rate-text" data-rate-text>Tap a star</span><button type="button" class="linklike cm-clear" data-rate-clear hidden>Clear</button></div>
+        </div>
+        <div class="field"><label for="c-text">Comment <span class="req">*</span></label><textarea id="c-text" name="text" rows="5" maxlength="1500" required></textarea></div>
         <button class="btn btn-primary btn-lg" type="submit"><span class="btn-label">Post Comment</span></button>
         <div class="form-status" role="status" aria-live="polite" hidden></div>
       </form>
@@ -1084,10 +1089,10 @@ ${pageHero({ eyebrow: 'Contact Us', title: 'Get in touch', text: 'Ask a question
         <h2>Comments &amp; Reviews</h2>
         <p class="cm-sub">What people say about Burhan Nexus.</p>
       </div>
-      <div class="cm-summary" data-summary aria-live="polite"><span class="cm-avg">–</span><span class="cm-stars" aria-hidden="true">☆☆☆☆☆</span><span class="cm-count">Loading…</span></div>
+      <div class="cm-summary" data-summary aria-live="polite"><div><span class="cm-avg">–</span><span class="cm-of"> / 5</span></div><div><span class="cm-stars" aria-hidden="true">☆☆☆☆☆</span><span class="cm-count">Loading…</span></div></div>
     </div>
     <div class="cm-list" data-comment-list><p class="cm-empty">Loading comments…</p></div>
-    <p class="cm-owner-link"><button type="button" class="linklike" data-owner-login>Owner login</button></p>
+    <div class="cm-more"><button type="button" class="btn btn-outline" data-load-more hidden>Load more comments</button></div>
   </div>
 </section>`;
   return page({ path: '/contact/', title: 'Contact Us', description: 'Contact Burhan Nexus on WhatsApp, email or phone, and read or post public comments and reviews.', body });
