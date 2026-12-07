@@ -202,7 +202,7 @@
       w.setAttribute('role', 'img'); w.setAttribute('aria-label', n + ' out of 5 stars');
       var ns = 'http://www.w3.org/2000/svg';
       for (var i = 1; i <= 5; i++) {
-        var svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+        var svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('width', '16'); svg.setAttribute('height', '16'); svg.setAttribute('aria-hidden', 'true');
         svg.setAttribute('class', i <= n ? 'on' : 'off');
         var p = document.createElementNS(ns, 'path'); p.setAttribute('d', STAR_PATH); svg.appendChild(p);
         w.appendChild(svg);

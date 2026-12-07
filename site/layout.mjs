@@ -2,6 +2,12 @@
 import cfg from './config.mjs';
 import icons from './icons.mjs';
 
+// Cache-busting: a short content hash is added to the CSS/JS links, so phones never keep an old style.css
+import { readFileSync as __read } from 'node:fs';
+import { createHash as __hash } from 'node:crypto';
+const __v = (f) => __hash('md5').update(__read(new URL('../public/assets/' + f, import.meta.url))).digest('hex').slice(0, 10);
+const ASSET_V = { css: __v('css/style.css'), js: __v('js/main.js') };
+
 const { company, contact } = cfg;
 
 // ---------- tiny safe-HTML helper ----------
@@ -154,7 +160,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/style.css">
+<link rel="stylesheet" href="/assets/css/style.css?v=${ASSET_V.css}">
 <script>document.documentElement.classList.add('js')</script>
 ${ld}
 ${ga}
@@ -165,7 +171,7 @@ ${header(path).s}
 ${body.s}
 </main>
 ${footer().s}
-<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/main.js?v=${ASSET_V.js}" defer></script>
 </body>
 </html>
 `;

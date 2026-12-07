@@ -1074,7 +1074,7 @@ ${pageHero({ eyebrow: 'Contact Us', title: 'Get in touch', text: 'Ask a question
         <div class="field">
           <label id="c-rate-l">Your rating <span class="opt">(optional)</span></label>
           <div class="cm-rate" data-rating="0">
-            <div class="cm-rate-stars" role="radiogroup" aria-labelledby="c-rate-l">${[1, 2, 3, 4, 5].map((n) => html`<input class="cm-rate-input" type="radio" name="rating" id="c-r${n}" value="${n}"><label class="cm-rate-star" for="c-r${n}" data-star="${n}" title="${n} out of 5"><span class="sr-only">${n} star${n > 1 ? 's' : ''}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg></label>`)}</div>
+            <div class="cm-rate-stars" role="radiogroup" aria-labelledby="c-rate-l">${[1, 2, 3, 4, 5].map((n) => html`<input class="cm-rate-input" type="radio" name="rating" id="c-r${n}" value="${n}" style="position:absolute;opacity:0;width:1px;height:1px;margin:0"><label class="cm-rate-star" for="c-r${n}" data-star="${n}" title="${n} out of 5"><span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">${n} star${n > 1 ? 's' : ''}</span><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false"><path fill="#fff" stroke="#dadce0" stroke-width="1.5" stroke-linejoin="round" d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8l-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg></label>`)}</div>
             <span class="cm-rate-text" data-rate-text aria-live="polite">Tap a star to rate</span>
             <button type="button" class="linklike cm-clear" data-rate-clear hidden>Clear</button>
           </div>
