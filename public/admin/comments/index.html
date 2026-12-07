@@ -134,7 +134,7 @@
   var el = function (t, c, x) { var n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
   var toast = function (m) { var t = $('#toast'); t.textContent = m; t.classList.remove('hidden'); clearTimeout(toast.t); toast.t = setTimeout(function () { t.classList.add('hidden'); }, 2600); };
   var when = function (t) { var d = new Date(t); return d.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }) + ', ' + d.toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' }); };
-  var COLORS = ['', '#e53935', '#fbc02d', '#9ccc65', '#43a047', '#1b5e20'];
+  var COLORS = ['', '#f4b400', '#f4b400', '#f4b400', '#f4b400', '#f4b400'];
   var starsEl = function (n) { n = Math.max(0, Math.min(5, Math.round(n))); var w = el('span', 'stars'); w.title = n + ' / 5'; for (var i = 1; i <= 5; i++) { var x = el('span', i <= n ? '' : 'off', i <= n ? '★' : '☆'); if (i <= n) x.style.color = COLORS[n]; w.appendChild(x); } return w; };
   var call = function (body) {
     body.ownerKey = key;

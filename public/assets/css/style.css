@@ -880,32 +880,21 @@ button.loading .btn-label::after { content: '...'; }
   .cm-summary { width: 100%; }
 }
 
-/* ---------- Star rating: Play-Store style (thin outline star -> solid star), colour by rating ---------- */
+/* ---------- Star rating: Google Play style — thin SVG outline stars, golden when selected ---------- */
 .sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-.cm-rate, .cm-stars-view { --star-line: #8a94a6; --star-fill: #e53935; }
-.cm-rate[data-rating="1"], .cm-stars-view[data-rating="1"] { --star-fill: #e53935; }
-.cm-rate[data-rating="2"], .cm-stars-view[data-rating="2"] { --star-fill: #fbc02d; }
-.cm-rate[data-rating="3"], .cm-stars-view[data-rating="3"] { --star-fill: #9ccc65; }
-.cm-rate[data-rating="4"], .cm-stars-view[data-rating="4"] { --star-fill: #43a047; }
-.cm-rate[data-rating="5"], .cm-stars-view[data-rating="5"] { --star-fill: #1b5e20; }
+.cm-rate, .cm-stars-view { --star-off: #dadce0; --star-on: #f4b400; }
 .cm-rate { display: block; }
-.cm-rate-stars { display: flex; justify-content: space-between; align-items: center; width: 100%; max-width: 340px; margin: 4px 0 6px; }
+.cm-rate-stars { display: flex; align-items: center; gap: 6px; margin: 2px 0 4px; }
 .cm-rate .cm-rate-input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; border: 0; margin: 0; pointer-events: none; }
-.cm-rate .cm-rate-star { display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 52px; margin: 0; padding: 0; background: none; border: 0; box-shadow: none; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.cm-rate-star svg { width: 34px; height: 34px; display: block; transition: transform 0.15s ease; }
-.cm-rate-star .s-fill, .cm-stars-view .s-fill { fill: var(--star-fill); opacity: 0; transition: opacity 0.12s ease; }
-.cm-rate-star .s-line, .cm-stars-view .s-line { fill: var(--star-line); transition: opacity 0.12s ease; }
-.cm-rate-star.on .s-fill, .cm-stars-view svg.on .s-fill { opacity: 1; }
-.cm-rate-star.on .s-line, .cm-stars-view svg.on .s-line { opacity: 0; }
-@media (hover: hover) { .cm-rate-star:hover svg { transform: scale(1.1); } }
-.cm-rate-star:active svg { transform: scale(0.9); }
-.cm-rate-input:focus-visible + .cm-rate-star { outline: 2px solid #1769e0; outline-offset: -2px; }
-.cm-rate-text { display: inline-block; font-weight: 600; font-size: 0.95rem; color: #64748b; margin-right: 10px; }
-.cm-rate-text[data-rating="1"] { color: #e53935; }
-.cm-rate-text[data-rating="2"] { color: #b7860b; }
-.cm-rate-text[data-rating="3"] { color: #689f38; }
-.cm-rate-text[data-rating="4"] { color: #2e7d32; }
-.cm-rate-text[data-rating="5"] { color: #1b5e20; }
-.cm-stars-view { display: inline-flex; align-items: center; gap: 1px; flex: none; }
-.cm-stars-view svg { width: 16px; height: 16px; display: block; }
+.cm-rate .cm-rate-star { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: 0; padding: 0; background: transparent; border: 0; box-shadow: none; border-radius: 50%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.cm-rate-star svg { width: 30px; height: 30px; display: block; overflow: visible; transition: transform 0.12s ease; }
+.cm-rate-star path, .cm-stars-view path { fill: #fff; stroke: var(--star-off); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; transition: fill 0.12s ease, stroke 0.12s ease; }
+.cm-rate-star.on path, .cm-stars-view svg.on path { fill: var(--star-on); stroke: var(--star-on); }
+@media (hover: hover) { .cm-rate-star:hover svg { transform: scale(1.08); } }
+.cm-rate-star:active svg { transform: scale(0.92); }
+.cm-rate-input:focus-visible + .cm-rate-star { outline: 2px solid #1769e0; outline-offset: -4px; }
+.cm-rate-text { display: inline-block; font-weight: 600; font-size: 0.95rem; color: #5f6368; margin-right: 10px; }
+.cm-stars-view { display: inline-flex; align-items: center; gap: 2px; flex: none; }
+.cm-stars-view svg { width: 16px; height: 16px; display: block; overflow: visible; }
 .cm-stars-view.lg svg { width: 20px; height: 20px; }
+@media (max-width: 560px) { .cm-rate-stars { gap: 4px; } .cm-rate-star svg { width: 30px; height: 30px; } }
