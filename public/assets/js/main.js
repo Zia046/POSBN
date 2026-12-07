@@ -191,7 +191,8 @@
     var rateBox = $('.cm-rate', cForm), rateInputs = $$('.cm-rate-input', cForm), rateText = $('[data-rate-text]', cForm), rateClear = $('[data-rate-clear]', cForm);
     var moreBtn = $('[data-load-more]');
     var labels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
-    var STAR_PATH = 'M12 2.6l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.03l-5.66 2.98 1.08-6.3L2.85 9.25l6.32-.92z';
+    var STAR_FILL = 'M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z';
+    var STAR_LINE = 'M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z';
     var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
     var say = function (box, cls, text) { box.hidden = false; box.className = 'form-status ' + cls; box.textContent = text; };
     var uid = function () { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); };
@@ -205,7 +206,8 @@
       for (var i = 1; i <= 5; i++) {
         var svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
         svg.setAttribute('class', i <= n ? 'on' : 'off');
-        var p = document.createElementNS(ns, 'path'); p.setAttribute('d', STAR_PATH); svg.appendChild(p); w.appendChild(svg);
+        [['s-fill', STAR_FILL], ['s-line', STAR_LINE]].forEach(function (d) { var p = document.createElementNS(ns, 'path'); p.setAttribute('class', d[0]); p.setAttribute('d', d[1]); svg.appendChild(p); });
+        w.appendChild(svg);
       }
       return w;
     };
