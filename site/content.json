@@ -332,6 +332,216 @@
       "fullMessage": "Hello, I tried the 7-day free trial of Burhan Nexus LMS and I would like the full licensed version. Please share pricing and licensing details."
     },
     {
+      "slug": "rental-management",
+      "name": "Burhan Nexus Rental Management",
+      "short": "Rental Management",
+      "category": "Equipment & Tool Rental Software",
+      "badge": "Desktop Application",
+      "icon": "wrench",
+      "status": "available",
+      "statusLabel": "7-Day Free Trial",
+      "featured": false,
+      "trial": {
+        "days": 7,
+        "audience": "rental business's",
+        "business": "rental business"
+      },
+      "tutorial": {
+        "url": "",
+        "title": "Burhan Nexus Rental Management – Complete Video Tutorial"
+      },
+      "summary": "Offline Windows software for businesses that rent out equipment, machinery and tools – drill machines, compressors, generators, scaffolding and more. Rentals, returns, late fees, deposits, payments, sales and accounts in one simple program.",
+      "intro": "Burhan Nexus Rental Management follows the real daily work of a rental shop. Add your equipment with its own rental prices, issue it to a customer with an A4 rental agreement, extend or return it, charge late fees or damage, and keep every rupee of advance, deposit and balance in a clear ledger. It runs on your own computer and does not need the internet.",
+      "features": [
+        {
+          "icon": "chart",
+          "title": "Live Dashboard",
+          "text": "Stock, rented, under repair and damaged items, active and overdue rentals, today's income, pending payments and alerts at a glance."
+        },
+        {
+          "icon": "package",
+          "title": "Inventory",
+          "text": "Auto item codes, categories, brand, model, serial and barcode, with quantities by state: available, rented, damaged, under repair or missing."
+        },
+        {
+          "icon": "clock",
+          "title": "Flexible Durations",
+          "text": "Hourly, half day, full day, multiple days, weekly, monthly or your own custom duration, each with its own price per item."
+        },
+        {
+          "icon": "clipboard",
+          "title": "New Rental",
+          "text": "Several items in one rental, each with its own duration and rate. Add discount, extra charges, security deposit and advance. Unavailable stock cannot be issued."
+        },
+        {
+          "icon": "fileText",
+          "title": "Rental Agreement",
+          "text": "Print an A4 rental agreement with terms and signature spaces, plus rental, return and payment receipts on A4 or 80/58 mm thermal printers."
+        },
+        {
+          "icon": "rotate",
+          "title": "Returns and Late Fees",
+          "text": "Partial or full returns, item condition (good, damaged, repair, missing), automatic late charges by your rules, and deposit refund or adjustment."
+        },
+        {
+          "icon": "calendar",
+          "title": "Extensions",
+          "text": "Extend any item, charge the extra periods and keep the full extension history."
+        },
+        {
+          "icon": "users",
+          "title": "Customers",
+          "text": "Name, father name, CNIC, mobile and address, duplicate CNIC protection, and a full account with ledger and statement."
+        },
+        {
+          "icon": "cart",
+          "title": "Sales & POS",
+          "text": "Sell products by barcode or code, on cash or credit. Stock is shared with rentals without double counting."
+        }
+      ],
+      "moreTitle": "Accounts, safety and support",
+      "moreFeatures": [
+        {
+          "icon": "coins",
+          "title": "Accounts",
+          "text": "Rental income, sales, expenses, profit, cash in hand, receivables and deposits kept separate, with daily closing."
+        },
+        {
+          "icon": "printer",
+          "title": "19 Reports",
+          "text": "Daily, overdue, item-wise, customer-wise, profit and loss, cash flow and more, with print, PDF and Excel export."
+        },
+        {
+          "icon": "wrench",
+          "title": "Maintenance",
+          "text": "Track damage and repairs, repair costs as expenses, and missing items found or written off."
+        },
+        {
+          "icon": "shield",
+          "title": "Records Protected",
+          "text": "Payments, charges, rentals and sales can never be deleted; corrections are made with reversals."
+        },
+        {
+          "icon": "database",
+          "title": "Backup and Restore",
+          "text": "Validated backups and a safety copy before every restore or update."
+        },
+        {
+          "icon": "userCog",
+          "title": "Users and Roles",
+          "text": "Separate logins for staff with roles and password control."
+        },
+        {
+          "icon": "key",
+          "title": "Licence Key",
+          "text": "7-day free trial, then an offline licence key linked to your computer: 1 month, 1 year or lifetime."
+        },
+        {
+          "icon": "wifiOff",
+          "title": "Works Offline",
+          "text": "No internet needed. Your data stays on your own computer, outside the program folder."
+        }
+      ],
+      "screenshots": [
+        {
+          "key": "rental-dashboard",
+          "title": "Dashboard",
+          "src": "/assets/screenshots/rental/dashboard.webp",
+          "alt": "Burhan Nexus Rental Management dashboard with stock, rentals, income and alerts"
+        },
+        {
+          "key": "rental-new-rental",
+          "title": "New Rental",
+          "src": "/assets/screenshots/rental/new-rental.webp",
+          "alt": "Burhan Nexus Rental Management new rental screen with customer, items and payment"
+        },
+        {
+          "key": "rental-active-rentals",
+          "title": "Active Rentals",
+          "src": "/assets/screenshots/rental/active-rentals.webp",
+          "alt": "Burhan Nexus Rental Management active rentals list with return, extend and payment buttons"
+        },
+        {
+          "key": "rental-inventory",
+          "title": "Inventory",
+          "src": "/assets/screenshots/rental/inventory.webp",
+          "alt": "Burhan Nexus Rental Management inventory of equipment with quantities by state"
+        },
+        {
+          "key": "rental-sales-pos",
+          "title": "Sales & POS",
+          "src": "/assets/screenshots/rental/sales-pos.webp",
+          "alt": "Burhan Nexus Rental Management sales and POS screen"
+        },
+        {
+          "key": "rental-accounts",
+          "title": "Accounts",
+          "src": "/assets/screenshots/rental/accounts.webp",
+          "alt": "Burhan Nexus Rental Management accounts with daily closing and cash movement"
+        },
+        {
+          "key": "rental-reports",
+          "title": "Reports",
+          "src": "/assets/screenshots/rental/reports.webp",
+          "alt": "Burhan Nexus Rental Management reports list with print, PDF and Excel export"
+        }
+      ],
+      "video": {
+        "url": "",
+        "title": "Burhan Nexus Rental Management demonstration"
+      },
+      "offline": {
+        "title": "Built to work offline",
+        "text": "A rental shop cannot wait for the internet. Burhan Nexus Rental Management runs on your own computer and keeps your data in a local database, away from the program folder, so updates never touch it.",
+        "points": [
+          "No internet needed for daily work",
+          "Your data stays on your computer",
+          "Validated backups with restore",
+          "Moves to a new computer by restoring a backup"
+        ]
+      },
+      "requirements": [
+        "Windows 10 or Windows 11 PC or laptop (64-bit)",
+        "No internet connection required for daily use",
+        "Licence key linked to your computer after the 7-day trial",
+        "Optional: A4 or 80/58 mm thermal printer, barcode scanner"
+      ],
+      "pricing": {
+        "title": "Full version",
+        "text": "Contact Burhan Nexus for full-version pricing, licensing information and purchase details.",
+        "plans": [],
+        "note": ""
+      },
+      "faqs": [
+        {
+          "q": "Is there a free trial?",
+          "a": "Yes. Download the 7-day free trial installer for Windows from this page, install it and try every feature."
+        },
+        {
+          "q": "What happens after the 7 days?",
+          "a": "Contact Burhan Nexus on WhatsApp or email for a licence key. Licences are available for 1 month, 1 year or lifetime."
+        },
+        {
+          "q": "What kind of equipment can I rent out?",
+          "a": "Any equipment, machinery, tools or electronics: drill machines, compressors, generators, scaffolding, sound systems and more. You add your own items and prices."
+        },
+        {
+          "q": "Can I sell products too?",
+          "a": "Yes. Sales & POS lets you sell products on cash or credit, sharing the same stock with rentals."
+        },
+        {
+          "q": "Does it work without the internet?",
+          "a": "Yes. Daily work runs completely on your own computer."
+        },
+        {
+          "q": "Can I print a rental agreement?",
+          "a": "Yes. An A4 rental agreement with terms and signature spaces, plus receipts on A4 or thermal printers."
+        }
+      ],
+      "waMessage": "Hello, I would like to know more about Burhan Nexus Rental Management.",
+      "fullMessage": "Hello, I tried the 7-day free trial of Burhan Nexus Rental Management and I would like the full licensed version. Please share pricing and licensing details."
+    },
+    {
       "slug": "pos-desktop",
       "name": "Burhan Nexus POS — Desktop",
       "short": "Desktop POS",
@@ -1051,6 +1261,25 @@
       ],
       "notes": [],
       "waMessage": "Hello, I downloaded the Burhan Nexus LMS 7-day free trial and have a question."
+    },
+    {
+      "product": "rental-management",
+      "name": "Burhan Nexus Rental Management",
+      "platform": "Windows",
+      "format": "EXE Installer",
+      "price": "7-Day Free Trial",
+      "ctaLabel": "Download 7-day free trial",
+      "version": "1.0.0",
+      "releaseDate": "7 December 2026",
+      "size": "43 MB",
+      "url": "/downloads/BurhanNexus-Rental-Setup.exe",
+      "requirements": [
+        "Windows 10 or Windows 11 (64-bit)",
+        "No internet connection required for daily use",
+        "This is a 7-day trial. Contact Burhan Nexus for the full licensed version"
+      ],
+      "notes": [],
+      "waMessage": "Hello, I downloaded the Burhan Nexus Rental Management 7-day free trial and have a question."
     },
     {
       "product": "pos-desktop",

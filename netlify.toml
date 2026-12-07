@@ -33,10 +33,17 @@
     Access-Control-Allow-Origin = "*"
 
 [[headers]]
-  for = "/downloads/*.exe"
+  for = "/downloads/BurhanNexus-LMS-Setup.exe"
   [headers.values]
     Content-Type = "application/vnd.microsoft.portable-executable"
     Content-Disposition = "attachment; filename=BurhanNexus-LMS-Setup.exe"
+    Cache-Control = "public, max-age=3600"
+
+[[headers]]
+  for = "/downloads/BurhanNexus-Rental-Setup.exe"
+  [headers.values]
+    Content-Type = "application/vnd.microsoft.portable-executable"
+    Content-Disposition = "attachment; filename=BurhanNexus-Rental-Setup.exe"
     Cache-Control = "public, max-age=3600"
 
 [[headers]]

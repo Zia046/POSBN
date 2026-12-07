@@ -250,8 +250,8 @@ function trialSections(p, dl) {
   <div class="container trial-grid">
     <div class="reveal">
       <span class="pill pill-trial">${p.trial.days}-DAY FREE TRIAL</span>
-      <h2>Burhan Nexus LMS – 7 Days Free Trial</h2>
-      <p class="big">Experience the power of Burhan Nexus LMS with our 7-day free trial. Download, install, and explore its features to discover how it can improve your laboratory's daily operations.</p>
+      <h2>${p.name} – 7 Days Free Trial</h2>
+      <p class="big">Experience the power of ${p.name} with our 7-day free trial. Download, install, and explore its features to discover how it can improve your ${p.trial.audience || "laboratory's"} daily operations.</p>
       <div class="btn-row"><a class="btn btn-primary btn-lg btn-download btn-xl" href="${dl.url}" download data-track="download_click">${icon('download', { size: 20 })}<span>DOWNLOAD 7-DAY FREE TRIAL (WINDOWS EXE)</span></a></div>
       <p class="trial-notice">${icon('info', { size: 18 })}<span>This is a limited 7-day trial version. After the trial period, contact Burhan Nexus to obtain the full licensed version.</span></p>
     </div>
@@ -275,17 +275,17 @@ function trialSections(p, dl) {
   <div class="container fv-box reveal">
     <span class="icon-chip lg">${icon('key', { size: 28 })}</span>
     <h2>Want the Full Version?</h2>
-    <p class="big">Enjoying Burhan Nexus LMS? Upgrade to the complete licensed version and continue managing your laboratory with confidence. Contact Burhan Nexus for full-version pricing, licensing information, and purchase details.</p>
+    <p class="big">Enjoying ${p.name}? Upgrade to the complete licensed version and continue managing your ${p.trial.business || 'laboratory'} with confidence. Contact Burhan Nexus for full-version pricing, licensing information, and purchase details.</p>
     <div class="btn-row center"><a class="btn btn-primary btn-lg btn-xl" href="${full}" target="_blank" rel="noopener" data-track="whatsapp_click">${icon('whatsapp', { size: 20 })} CONTACT FOR FULL VERSION</a><a class="btn btn-outline btn-lg" href="${mailLink()}" data-track="email_click">${icon('mail', { size: 18 })} Email us</a></div>
   </div>
 </section>
 
 <section class="section section-alt" id="tutorial">
   <div class="container narrow">
-    ${sectionHead({ eyebrow: 'Video tutorial', title: tut.title || 'Burhan Nexus LMS – Complete Video Tutorial' })}
+    ${sectionHead({ eyebrow: 'Video tutorial', title: tut.title || `${p.name} – Complete Video Tutorial` })}
     ${tut.url
       ? html`<div class="video reveal"><iframe src="${tut.url}" title="${tut.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
-      : html`<div class="video video-empty reveal">${icon('play', { size: 40 })}<p><strong>Complete video tutorial coming soon!</strong></p><p>A step-by-step YouTube guide will be available shortly to help you install, configure, and use Burhan Nexus LMS.</p></div>`}
+      : html`<div class="video video-empty reveal">${icon('play', { size: 40 })}<p><strong>Complete video tutorial coming soon!</strong></p><p>A step-by-step YouTube guide will be available shortly to help you install, configure, and use ${p.name}.</p></div>`}
   </div>
 </section>`;
 }
