@@ -188,16 +188,25 @@
   if (cForm && cList) {
     var API = '/api/comments', page = 1, busyReact = false;
     var rating = 0, cStatus = $('.form-status', cForm), cSubmit = $('button[type="submit"]', cForm);
-    var stars = $$('.cm-star', cForm), rateText = $('[data-rate-text]', cForm), rateClear = $('[data-rate-clear]', cForm);
+    var rateBox = $('.cm-rate', cForm), rateInputs = $$('.cm-rate-input', cForm), rateText = $('[data-rate-text]', cForm), rateClear = $('[data-rate-clear]', cForm);
     var moreBtn = $('[data-load-more]');
-    var labels = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+    var labels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+    var STAR_PATH = 'M12 2.6l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.03l-5.66 2.98 1.08-6.3L2.85 9.25l6.32-.92z';
     var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
     var say = function (box, cls, text) { box.hidden = false; box.className = 'form-status ' + cls; box.textContent = text; };
     var uid = function () { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'id-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12); };
     var starStr = function (n) { n = Math.max(0, Math.min(5, Math.round(n))); return '★★★★★'.slice(0, n) + '☆☆☆☆☆'.slice(0, 5 - n); };
+    /* read-only stars: exactly n stars filled, colour by rating (1 red … 5 dark green) */
     var starsEl = function (n, cls) {
-      var w = el('span', 'cm-stars ' + (cls || '')); w.setAttribute('role', 'img'); w.setAttribute('aria-label', n + ' out of 5 stars');
-      for (var i = 1; i <= 5; i++) w.appendChild(el('span', i <= n ? 'on' : 'off', i <= n ? '★' : '☆'));
+      n = Math.max(0, Math.min(5, Math.round(n)));
+      var w = el('span', 'cm-stars-view ' + (cls || '')); w.setAttribute('data-rating', n);
+      w.setAttribute('role', 'img'); w.setAttribute('aria-label', n + ' out of 5 stars');
+      var ns = 'http://www.w3.org/2000/svg';
+      for (var i = 1; i <= 5; i++) {
+        var svg = document.createElementNS(ns, 'svg'); svg.setAttribute('viewBox', '0 0 24 24'); svg.setAttribute('aria-hidden', 'true');
+        svg.setAttribute('class', i <= n ? 'on' : 'off');
+        var p = document.createElementNS(ns, 'path'); p.setAttribute('d', STAR_PATH); svg.appendChild(p); w.appendChild(svg);
+      }
       return w;
     };
     var when = function (t) {
@@ -219,14 +228,24 @@
     var remember = function (n, m, e) { try { localStorage.setItem('bn_c_name', n); localStorage.setItem('bn_c_mobile', m); localStorage.setItem('bn_c_email', e); } catch (x) {} };
     $('#c-name').value = saved('name'); $('#c-mobile').value = saved('mobile'); $('#c-email').value = saved('email');
 
+    var paint = function (n) { /* n = stars to fill (selected or hover preview) */
+      rateBox.setAttribute('data-rating', n);
+      $$('.cm-rate-star', rateBox).forEach(function (l, i) { l.classList.toggle('on', i < n); });
+    };
     var setRating = function (n) {
       rating = n;
-      stars.forEach(function (b, i) { b.classList.toggle('on', i < n); b.setAttribute('aria-checked', i + 1 === n ? 'true' : 'false'); });
-      rateText.textContent = n ? n + ' / 5 – ' + labels[n] : 'Tap a star';
+      rateInputs.forEach(function (r) { r.checked = +r.value === n; });
+      paint(n);
+      rateText.textContent = n ? n + '/5 – ' + labels[n] : 'Tap a star to rate';
+      rateText.setAttribute('data-rating', n);
       rateClear.hidden = !n;
     };
-    stars.forEach(function (b) { b.addEventListener('click', function () { setRating(+b.getAttribute('data-star')); }); });
-    rateClear.addEventListener('click', function () { setRating(0); });
+    rateInputs.forEach(function (r) { r.addEventListener('change', function () { if (r.checked) setRating(+r.value); }); });
+    $$('.cm-rate-star', rateBox).forEach(function (l) {
+      l.addEventListener('mouseenter', function () { if (window.matchMedia('(hover: hover)').matches) paint(+l.getAttribute('data-star')); });
+    });
+    $('.cm-rate-stars', rateBox).addEventListener('mouseleave', function () { paint(rating); });
+    rateClear.addEventListener('click', function () { setRating(0); rateInputs[0].focus(); });
 
     var post = function (body) {
       body.page = page;
@@ -298,7 +317,7 @@
       var s = d.summary || { average: 0, count: 0 };
       var sum = $('[data-summary]');
       $('.cm-avg', sum).textContent = s.count ? s.average.toFixed(1) : '0.0';
-      $('.cm-stars', sum).textContent = starStr(s.average || 0);
+      var ss = $('.cm-stars-view', sum); ss.parentNode.replaceChild(starsEl(s.count ? s.average : 0, 'lg'), ss);
       $('.cm-count', sum).textContent = 'Based on ' + s.count + (s.count === 1 ? ' rating' : ' ratings');
       var open = {}; $$('.cm-reply-form', cList).forEach(function (f) { if (!f.hidden) open[f.parentNode.id] = true; });
       cList.innerHTML = '';

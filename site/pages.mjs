@@ -1073,7 +1073,11 @@ ${pageHero({ eyebrow: 'Contact Us', title: 'Get in touch', text: 'Ask a question
         <p class="cm-note">${icon('lock', { size: 16 })}<span>Please provide at least one contact detail: Mobile Number or Email Address. It is never shown publicly.</span></p>
         <div class="field">
           <label id="c-rate-l">Your rating <span class="opt">(optional)</span></label>
-          <div class="cm-stars-input" role="radiogroup" aria-labelledby="c-rate-l">${[1, 2, 3, 4, 5].map((n) => html`<button type="button" class="cm-star" role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}" data-star="${n}">★</button>`)}<span class="cm-rate-text" data-rate-text>Tap a star</span><button type="button" class="linklike cm-clear" data-rate-clear hidden>Clear</button></div>
+          <div class="cm-rate" data-rating="0">
+            <div class="cm-rate-stars" role="radiogroup" aria-labelledby="c-rate-l">${[1, 2, 3, 4, 5].map((n) => html`<input class="cm-rate-input" type="radio" name="rating" id="c-r${n}" value="${n}"><label class="cm-rate-star" for="c-r${n}" data-star="${n}" title="${n} out of 5"><span class="sr-only">${n} star${n > 1 ? 's' : ''}</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6l2.83 5.73 6.32.92-4.57 4.46 1.08 6.3L12 17.03l-5.66 2.98 1.08-6.3L2.85 9.25l6.32-.92z"/></svg></label>`)}</div>
+            <span class="cm-rate-text" data-rate-text aria-live="polite">Tap a star to rate</span>
+            <button type="button" class="linklike cm-clear" data-rate-clear hidden>Clear</button>
+          </div>
         </div>
         <div class="field"><label for="c-text">Comment <span class="req">*</span></label><textarea id="c-text" name="text" rows="5" maxlength="1500" required></textarea></div>
         <button class="btn btn-primary btn-lg" type="submit"><span class="btn-label">Post Comment</span></button>
@@ -1089,7 +1093,7 @@ ${pageHero({ eyebrow: 'Contact Us', title: 'Get in touch', text: 'Ask a question
         <h2>Comments &amp; Reviews</h2>
         <p class="cm-sub">What people say about Burhan Nexus.</p>
       </div>
-      <div class="cm-summary" data-summary aria-live="polite"><div><span class="cm-avg">–</span><span class="cm-of"> / 5</span></div><div><span class="cm-stars" aria-hidden="true">☆☆☆☆☆</span><span class="cm-count">Loading…</span></div></div>
+      <div class="cm-summary" data-summary aria-live="polite"><div><span class="cm-avg">–</span><span class="cm-of"> / 5</span></div><div><span class="cm-stars-view lg" data-rating="0"></span><span class="cm-count">Loading…</span></div></div>
     </div>
     <div class="cm-list" data-comment-list><p class="cm-empty">Loading comments…</p></div>
     <div class="cm-more"><button type="button" class="btn btn-outline" data-load-more hidden>Load more comments</button></div>
