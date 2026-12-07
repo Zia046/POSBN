@@ -549,8 +549,8 @@
       "badge": "Desktop Application",
       "icon": "monitor",
       "status": "available",
-      "summary": "A powerful offline point of sale and business management solution designed to simplify sales, inventory, purchasing, customer management, and business reporting.",
-      "intro": "Burhan Nexus POS — Desktop runs on your Windows computer and keeps your whole shop in one place: bills, stock, purchases, customers, suppliers, cash and reports. It is built for real shop counters: fast to learn, quick to use, and it does not need the internet.",
+      "summary": "A powerful offline point of sale and business management solution for Windows, with an Android companion app that connects over your own Wi-Fi: sales, inventory, purchasing, customers, installments, repairs and reports in one place.",
+      "intro": "Burhan Nexus POS — Desktop runs on your Windows computer and keeps your whole shop in one place: bills, stock, purchases, customers, suppliers, cash, installments, repairs and reports. It is built for real shop counters: fast to learn, quick to use, and it does not need the internet. With the free Android companion app, “Burhan Nexus – Business Companion”, you can also make sales, collect payments, check outstanding balances and send payment reminders from your phone, synced automatically with the computer over your shop's Wi-Fi.",
       "features": [
         {
           "icon": "receipt",
@@ -687,7 +687,8 @@
         "Windows PC or laptop",
         "No internet connection required for daily use",
         "Activation Key linked to your computer (it shows a Machine Code on first start)",
-        "Optional: thermal receipt printer (80 mm or 58 mm), A4 printer, barcode scanner"
+        "Optional: thermal receipt printer (80 mm or 58 mm), A4 printer, barcode scanner",
+        "Optional: Android phone (8.0+) on the same Wi-Fi for the Business Companion app"
       ],
       "pricing": {
         "title": "Simple, one-time pricing",
@@ -718,6 +719,10 @@
           "a": "No. Daily work runs fully offline. Your data stays on your own computer."
         },
         {
+          "q": "Is there a mobile app with Burhan Nexus POS?",
+          "a": "Yes. The Android companion app “Burhan Nexus – Business Companion” connects to the software on your computer over your shop’s Wi-Fi. You can make sales, receive payments, see outstanding customers and send payment reminder SMS from your phone, and everything syncs automatically. No internet is needed."
+        },
+        {
           "q": "Which computer do I need?",
           "a": "A Windows PC or laptop. The Activation Key works on the computer it was made for."
         },
@@ -734,7 +739,27 @@
           "a": "Your data is stored encrypted on your computer and the software makes automatic backups. You can also keep a copy on a USB drive."
         }
       ],
-      "waMessage": "Hello, I am interested in Burhan Nexus POS — Desktop. I would like more information and the 1 month free trial."
+      "waMessage": "Hello, I am interested in Burhan Nexus POS — Desktop. I would like more information and the 1 month free trial.",
+      "companion": {
+        "title": "Burhan Nexus – Business Companion (Android)",
+        "text": "Take your shop in your pocket. The companion app pairs with Burhan Nexus POS on your computer and keeps both in sync over your own Wi-Fi. Nothing goes over the internet.",
+        "points": [
+          "Sale, sale return, purchase, purchase return, receive payment, pay supplier and expenses from the phone",
+          "Full, partial or credit payment on every bill, with Paid / Partially Paid / Unpaid status",
+          "Outstanding customers, full ledger and payment history; overdue customers highlighted",
+          "One-tap payment reminder SMS with each customer’s own balance filled in (editable template)",
+          "Business overview: stock position, mobiles in hand, sales, purchases and financial summary",
+          "Works without Wi-Fi too: entries are saved on the phone and sync automatically when the Wi-Fi is back",
+          "Automatic two-way sync every 30 seconds; each phone gets its own bill series (MB1-, MB2-)",
+          "Safe: an IMEI sold on both the computer and the phone is stopped and shown for review"
+        ],
+        "steps": [
+          "Install the Business Companion app on your Android phone.",
+          "On the computer open Utilities → Mobile App (Android), allow the app and tap “Pair a new phone” to get a 6-digit code.",
+          "Keep the phone and computer on the same Wi-Fi, open the app, tap “Pair with computer” and enter the code. The app finds the computer by itself."
+        ],
+        "note": "Included with Burhan Nexus POS — Desktop. Android 8.0 or newer."
+      }
     },
     {
       "slug": "pos-mobile",

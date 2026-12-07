@@ -739,7 +739,7 @@ button.loading .btn-label::after { content: '...'; }
 .cb-hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
 .cb-hero-grid > * { min-width: 0; }
 .cb-title-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin: 12px 0 8px; }
-.cb-icon { border-radius: 20px; box-shadow: 0 10px 34px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.15); }
+.cb-icon { border-radius: 18px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); }
 .cb-label { display: inline-block; padding: 8px 16px; border-radius: 999px; background: var(--cb-mint); color: #fff; font: 800 0.82rem var(--font-h); letter-spacing: 0.14em; }
 .cb-hero h1 { color: #fff; font-size: clamp(2rem, 5vw, 3.5rem); line-height: 1.05; margin: 6px 0 14px; }
 .cb-hero h1 span { color: #34d399; }
@@ -752,10 +752,10 @@ button.loading .btn-label::after { content: '...'; }
 .cb-meta b { color: #6ee7b7; margin-right: 6px; font-weight: 600; }
 .cb-offline { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: #bfdbfe; font-weight: 500; }
 .cb-offline .icon { color: #34d399; flex: none; }
-.cb-phones { display: flex; justify-content: center; align-items: center; min-height: 460px; }
-.cb-phone { width: min(44%, 250px); height: auto; border-radius: 28px; border: 6px solid #0b1435; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45); background: #0b1435; }
-.cb-phone-a { transform: rotate(-4deg) translateY(12px); position: relative; z-index: 2; }
-.cb-phone-b { transform: rotate(4deg) translateY(-16px); margin-left: -6%; }
+.cb-phones { display: flex; justify-content: center; align-items: center; gap: 18px; min-height: 0; }
+.cb-phone { width: min(40%, 210px); height: auto; border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.22); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28); background: #fff; }
+.cb-phone-a { transform: translateY(14px); }
+.cb-phone-b { transform: translateY(-14px); }
 .cb-section { padding: 76px 0; background: #fff; }
 .cb-alt { background: var(--cb-bg); }
 .cb-eyebrow { display: inline-block; font: 700 0.8rem var(--font-h); letter-spacing: 0.16em; text-transform: uppercase; color: var(--cb-royal); margin-bottom: 8px; }
@@ -778,12 +778,12 @@ button.loading .btn-label::after { content: '...'; }
 .cb-card:nth-child(3n) .cb-chip { background: #fef3c7; color: #b45309; }
 .cb-card h3 { font-size: 1.08rem; margin-bottom: 6px; color: var(--cb-navy); }
 .cb-card p { margin: 0; color: var(--cb-muted); font-size: 0.96rem; line-height: 1.6; }
-.cb-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.cb-gallery { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
 .cb-shot { margin: 0; }
-.cb-shot a { display: block; border-radius: 22px; overflow: hidden; border: 5px solid #0b1435; box-shadow: 0 16px 40px rgba(23, 37, 84, 0.22); aspect-ratio: 450 / 1015; cursor: zoom-in; transition: transform 0.3s; background: #0b1435; }
-.cb-shot a:hover { transform: translateY(-6px); }
+.cb-shot a { display: block; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08); aspect-ratio: 450 / 1015; cursor: zoom-in; transition: transform 0.25s, box-shadow 0.25s; background: #fff; }
+.cb-shot a:hover { transform: translateY(-4px); box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12); }
 .cb-shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.cb-shot figcaption { text-align: center; margin-top: 12px; color: #334155; font-weight: 600; font-size: 0.9rem; line-height: 1.4; }
+.cb-shot figcaption { text-align: center; margin-top: 10px; color: #475569; font-weight: 500; font-size: 0.86rem; line-height: 1.4; }
 .cb-how { display: grid; grid-template-columns: 0.7fr 1.3fr; gap: 48px; align-items: start; }
 .cb-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
 .cb-steps li { display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border-radius: 14px; background: #fff; border: 1px solid #e2e8f0; }
@@ -814,11 +814,13 @@ button.loading .btn-label::after { content: '...'; }
 @media (max-width: 900px) {
   .cb-hero-grid, .cb-dl-grid, .cb-how { grid-template-columns: 1fr; gap: 36px; }
   .cb-phones { min-height: 0; }
-  .cb-phone { width: min(42%, 230px); }
+  .cb-phone { width: min(36%, 170px); border-radius: 16px; }
 }
 @media (max-width: 560px) {
   .cb-grid { grid-template-columns: 1fr; }
-  .cb-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .cb-gallery { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding: 4px 4px 10px; margin: 0 -4px; -webkit-overflow-scrolling: touch; }
+  .cb-shot { flex: 0 0 42%; scroll-snap-align: start; }
+  .cb-shot a { border-radius: 12px; }
   .cb-section { padding: 56px 0; }
   .cb-btn.btn-xl { width: 100%; justify-content: center; padding: 17px 20px; }
 }
@@ -898,3 +900,14 @@ button.loading .btn-label::after { content: '...'; }
 .cm-stars-view svg { width: 16px; height: 16px; display: block; overflow: visible; }
 .cm-stars-view.lg svg { width: 20px; height: 20px; }
 @media (max-width: 560px) { .cm-rate-stars { gap: 4px; } .cm-rate-star svg { width: 30px; height: 30px; } }
+
+/* ---------- POS: Android companion app section ---------- */
+.companion .check-list { margin-top: 18px; }
+.companion-card { padding: 26px; }
+.companion-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.companion-link { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.82rem; font-weight: 600; color: #1769e0; border-top: 2px dashed #bfdbfe; padding-top: 8px; text-align: center; }
+.companion-link .icon { display: none; }
+.companion-card h3 { margin: 0 0 12px; }
+.companion-steps { list-style: none; margin: 0 0 14px; padding: 0; display: grid; gap: 10px; }
+.companion-steps li { display: flex; gap: 12px; align-items: flex-start; line-height: 1.55; }
+.companion-steps b { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #1769e0; color: #fff; font-size: 0.85rem; }

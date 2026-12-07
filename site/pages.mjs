@@ -362,6 +362,25 @@ ${p.concept ? html`<section class="${alt()}" id="concept">${decoderConcept(p)}</
   </div>
 </section>
 
+${p.companion ? html`
+<section class="${alt()}" id="mobile-app">
+  <div class="container split companion">
+    <div class="reveal">
+      <span class="eyebrow">Android companion app</span>
+      <h2>${p.companion.title}</h2>
+      <p class="big">${p.companion.text}</p>
+      ${checkList(p.companion.points)}
+    </div>
+    <div class="card reveal companion-card">
+      <div class="companion-head"><span class="icon-chip lg">${icon('smartphone', { size: 28 })}</span><span class="companion-link">${icon('wifiOff', { size: 18 })}<span>Same Wi-Fi, no internet</span></span><span class="icon-chip lg">${icon('monitor', { size: 28 })}</span></div>
+      <h3>Connect in 3 steps</h3>
+      <ol class="companion-steps">${p.companion.steps.map((x, i) => html`<li><b>${i + 1}</b><span>${x}</span></li>`)}</ol>
+      ${p.companion.note ? html`<p class="fine">${p.companion.note}</p>` : ''}
+      <a class="btn btn-primary" href="${waLink('Hello, I would like to know more about Burhan Nexus POS and the Business Companion app.')}" target="_blank" rel="noopener" data-track="whatsapp_click">${icon('whatsapp', { size: 18 })} Ask on WhatsApp</a>
+    </div>
+  </div>
+</section>` : ''}
+
 ${p.workflow ? html`
 <section class="${alt()}" id="workflow">
   <div class="container">
