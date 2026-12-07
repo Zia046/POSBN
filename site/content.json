@@ -1031,6 +1031,42 @@
       "screenshots": []
     },
     {
+      "slug": "cash-book",
+      "custom": "cashbook",
+      "name": "Burhan Nexus Cash Book",
+      "short": "Cash Book",
+      "category": "Free Android App",
+      "badge": "Free Android App",
+      "icon": "wallet",
+      "status": "available",
+      "summary": "A free, offline personal cash book for Android. Record daily cash in and cash out, see your running balance (even when negative), manage loans you give or take, and export reports.",
+      "features": [
+        {
+          "icon": "wallet",
+          "title": "Automatic running balance"
+        },
+        {
+          "icon": "trend",
+          "title": "Negative balance (deficit) support"
+        },
+        {
+          "icon": "handshake",
+          "title": "Loan management with reminders"
+        },
+        {
+          "icon": "chart",
+          "title": "Daily & monthly reports, PDF and Excel"
+        },
+        {
+          "icon": "wifiOff",
+          "title": "Completely offline"
+        }
+      ],
+      "pricing": {
+        "plans": []
+      }
+    },
+    {
       "slug": "",
       "name": "Upcoming Innovations",
       "short": "Upcoming",
@@ -1224,6 +1260,26 @@
       ],
       "notes": [],
       "waMessage": "Hello, I downloaded Burhan Nexus Ball Bounce and have a question."
+    },
+    {
+      "product": "cash-book",
+      "name": "Burhan Nexus Cash Book",
+      "platform": "Android",
+      "format": "APK",
+      "price": "Free",
+      "version": "1.1.1",
+      "releaseDate": "2026-12-07",
+      "size": "2.0 MB",
+      "url": "/downloads/BurhanNexus-CashBook-v1.1.1.apk",
+      "requirements": [
+        "Android 8.0 or newer",
+        "Works fully offline, no internet needed",
+        "No account or registration"
+      ],
+      "notes": [
+        "Updating? Install the new APK over the old one. Your records are kept."
+      ],
+      "waMessage": "Hello, I downloaded Burhan Nexus Cash Book and have a question."
     },
     {
       "product": "stopwatch",

@@ -1230,3 +1230,181 @@ export function notFound() {
 </section>`,
   });
 }
+
+
+// =====================================================================
+//  CASH BOOK (free Android app: personal cash & loan manager)
+// =====================================================================
+export function cashBookPage(p) {
+  const dl = cfg.downloads.find((d) => d.product === 'cash-book');
+  const abs = cfg.siteUrl.replace(/\/$/, '');
+  const I = '/assets/img/cashbook/';
+  const file = dl.url.split('/').pop();
+  const btn = (extra = '') => html`<a class="btn btn-lg cb-btn ${extra}" href="${dl.url}" download="${file}" data-track="download_click">${icon('download', { size: 20 })}<span>DOWNLOAD APK – FREE</span></a>`;
+  const features = [
+    { icon: 'wallet', title: 'Automatic running balance', text: 'Add Cash In or Cash Out and your balance updates instantly. You never calculate anything by hand.' },
+    { icon: 'trend', title: 'Negative balance supported', text: 'Spent more than you had? The balance turns red as a Deficit, and your next Cash In recovers it first.' },
+    { icon: 'handshake', title: 'Loan management', text: 'Keep money you lent and money you borrowed separate from your cash, with full return and payment history.' },
+    { icon: 'whatsapp', title: 'WhatsApp & SMS reminders', text: 'Send a polite, pre-written reminder to anyone who owes you money, with the remaining amount filled in.' },
+    { icon: 'chart', title: 'Daily & monthly reports', text: 'Opening and closing balance, income, expenses and net savings for any day, week, month, year or custom range.' },
+    { icon: 'fileText', title: 'PDF, Excel & print', text: 'Export any report as PDF or Excel, share it on WhatsApp, or print it.' },
+    { icon: 'search', title: 'Full history & search', text: 'Every entry with date, time and running balance. Filter, sort and search in seconds.' },
+    { icon: 'database', title: 'Backup & restore', text: 'Save a backup file to your phone or Google Drive and restore it any time. Deleted entries can be recovered.' },
+    { icon: 'wifiOff', title: '100% offline & private', text: 'No internet, no account and no ads. All your records stay on your own phone.' },
+  ];
+  const shots = [
+    { n: 'transactions', t: 'Transaction history with running balance' },
+    { n: 'reports', t: 'Monthly report: opening, income, expenses, closing' },
+    { n: 'loans', t: 'Loan management overview' },
+    { n: 'settings', t: 'Settings, tools and backup' },
+    { n: 'personal', t: 'Optional personal information' },
+  ];
+  const how = [
+    'Download the APK below and install it on your Android phone.',
+    'Open the app. Enter your name and opening cash if you like, or simply tap Skip.',
+    'Tap Cash In when money comes in and Cash Out when you spend. Type the amount and a short description.',
+    'Your available balance, today\'s income and expenses update automatically.',
+    'Use Loans to record money you lend or borrow, and record returns or payments as they happen.',
+    'Open Reports to see any period and export it as PDF or Excel. Make a backup from Settings regularly.',
+  ];
+  const faqs = [
+    { q: 'Is Burhan Nexus Cash Book free?', a: 'Yes. It is free to download and use. There is no payment, registration, login or advertisement.' },
+    { q: 'Does it need the internet?', a: 'No. The app works completely offline. Your data is stored only on your phone.' },
+    { q: 'Can my balance go negative?', a: 'Yes. You can record expenses larger than your balance. The balance is shown in red as a Deficit, and it is recovered automatically by your next Cash In. It is never reset at midnight.' },
+    { q: 'Do loans change my cash balance?', a: 'No. Loans are kept separate. Only when you record a return or payment and choose to add it to (or deduct it from) your cash balance does the cash book change.' },
+    { q: 'How do I update to a new version?', a: 'Download the newest APK from this page and install it over the old app. Do not uninstall first: your records are kept. Making a backup before updating is always a good idea.' },
+    { q: 'How do I install the APK?', a: 'Download the APK on your Android phone and open it. If Android asks, allow installing apps from your browser or file manager just for this install, then tap Install.' },
+    { q: 'Why does Android warn me before installing?', a: 'The app is not installed from Google Play, so Android shows a standard warning for any APK downloaded from a website.' },
+  ];
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'MobileApplication',
+    name: 'Burhan Nexus Cash Book',
+    applicationCategory: 'FinanceApplication',
+    operatingSystem: 'Android 8.0+',
+    softwareVersion: dl.version,
+    fileSize: dl.size,
+    description: 'A free offline personal cash book for Android: daily cash in and cash out, automatic running balance with negative balance support, loan management, reports and backup.',
+    image: abs + I + 'og.jpg',
+    downloadUrl: abs + dl.url,
+    fileFormat: 'application/vnd.android.package-archive',
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'PKR' },
+    author: { '@type': 'Organization', name: company.brand, url: cfg.siteUrl },
+  };
+  const phone = (n, cls, alt, eager) => html`<img class="cb-phone ${cls}" src="${I}${n}-450.webp" srcset="${I}${n}-450.webp 450w, ${I}${n}-810.webp 810w" sizes="(max-width: 900px) 42vw, 250px" width="450" height="1015" alt="${alt}" ${eager ? raw('fetchpriority="high"') : raw('loading="lazy"')} decoding="async">`;
+  const body = html`
+<div class="cb">
+<section class="cb-hero">
+  <div class="container cb-hero-grid">
+    <div class="cb-copy">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/products/">Products</a><span aria-hidden="true">/</span><span aria-current="page">Cash Book</span></nav>
+      <div class="cb-title-row"><img class="cb-icon" src="${I}icon-192.png" width="80" height="80" alt="Burhan Nexus Cash Book app icon"><span class="cb-label">FREE ANDROID APP</span></div>
+      <h1>BURHAN NEXUS<br><span>CASH BOOK</span></h1>
+      <p class="cb-lead">A simple, reliable and private cash book for your daily income, expenses, balance, savings and loans.</p>
+      <div class="btn-row">${btn('btn-xl')}</div>
+      <ul class="cb-meta">
+        <li><b>Version</b> ${dl.version}</li>
+        <li><b>Size</b> ${dl.size}</li>
+        <li><b>Android</b> 8.0+</li>
+        <li><b>Price</b> FREE</li>
+      </ul>
+      <p class="cb-offline">${icon('wifiOff', { size: 18 })}<span>Works offline. No internet, no account, no ads.</span></p>
+    </div>
+    <div class="cb-phones">
+      ${phone('transactions', 'cb-phone-a', 'Cash Book transactions screen with running balance', true)}
+      ${phone('loans', 'cb-phone-b', 'Cash Book loan management overview', false)}
+    </div>
+  </div>
+</section>
+
+<section class="cb-section">
+  <div class="container cb-about">
+    <span class="cb-eyebrow">About the app</span>
+    <h2>Your money, always clear</h2>
+    <p><b>BURHAN NEXUS CASH BOOK</b> is a simple, reliable, and user-friendly personal cash management application designed to help users track their daily income, expenses, available balance, savings, and loans.</p>
+    <p>Manage your daily financial records with ease, monitor your cash flow, and maintain a clear record of money received and spent.</p>
+    <p>The application is designed with simplicity, accuracy, and offline accessibility in mind.</p>
+    <div class="cb-formula"><span>Previous balance</span><i>+</i><span class="in">Cash In</span><i>−</i><span class="out">Cash Out</span><i>=</i><span class="eq">Current balance</span></div>
+  </div>
+</section>
+
+<section class="cb-section cb-alt" id="features">
+  <div class="container">
+    <div class="cb-head"><span class="cb-eyebrow">Features</span><h2>Everything you need. Nothing you don't.</h2></div>
+    <div class="cb-grid">${features.map((f) => html`<div class="cb-card"><span class="cb-chip">${icon(f.icon, { size: 22 })}</span><h3>${f.title}</h3><p>${f.text}</p></div>`)}</div>
+  </div>
+</section>
+
+<section class="cb-section" id="screenshots">
+  <div class="container">
+    <div class="cb-head"><span class="cb-eyebrow">Screenshots</span><h2>See the app in action</h2><p>Real screens from the app on an Android phone. Tap to enlarge.</p></div>
+    <div class="cb-gallery">${shots.map((s) => html`
+      <figure class="cb-shot">
+        <a href="${I}${s.n}-810.webp" data-lightbox="cashbook" data-caption="${s.t}" aria-label="Enlarge: ${s.t}"><img src="${I}${s.n}-450.webp" width="450" height="1015" alt="Cash Book screenshot: ${s.t}" loading="lazy" decoding="async"></a>
+        <figcaption>${s.t}</figcaption>
+      </figure>`)}</div>
+  </div>
+</section>
+
+<section class="cb-section cb-alt" id="how-to-use">
+  <div class="container cb-how">
+    <div><span class="cb-eyebrow">How to use</span><h2>Start in under a minute</h2></div>
+    <ol class="cb-steps">${how.map((h, i) => html`<li><b>${i + 1}</b><span>${h}</span></li>`)}</ol>
+  </div>
+</section>
+
+<section class="cb-section cb-dl" id="download">
+  <div class="container cb-dl-grid">
+    <div>
+      <span class="cb-eyebrow">Free download</span>
+      <h2>Download Cash Book – FREE</h2>
+      <p>Direct APK download. No registration, no login and no advertisements.</p>
+      <div class="btn-row">${btn('btn-xl')}</div>
+      <ol class="cb-install">
+        <li>Download the APK on your Android phone.</li>
+        <li>Open the downloaded file.</li>
+        <li>If Android asks, allow installing from your browser or file manager, then tap <b>Install</b>.</li>
+        <li>Already using an older version? Install over it. <b>Do not uninstall</b>: your records are kept.</li>
+      </ol>
+    </div>
+    <div class="cb-facts">
+      <img src="${I}icon-192.png" width="96" height="96" alt="" loading="lazy">
+      <dl>
+        <div><dt>App</dt><dd>Burhan Nexus Cash Book</dd></div>
+        <div><dt>Developer</dt><dd>Burhan Nexus</dd></div>
+        <div><dt>Platform</dt><dd>Android 8.0+</dd></div>
+        <div><dt>Version</dt><dd>${dl.version}</dd></div>
+        <div><dt>File size</dt><dd>${dl.size}</dd></div>
+        <div><dt>File format</dt><dd>APK</dd></div>
+        <div><dt>Internet</dt><dd>Not required</dd></div>
+        <div><dt>Price</dt><dd>FREE</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="cb-section">
+  <div class="container narrow">
+    <div class="cb-head"><span class="cb-eyebrow">Questions</span><h2>Frequently asked questions</h2></div>
+    ${faqList(faqs)}
+  </div>
+</section>
+
+<section class="cb-brand">
+  <div class="container">
+    <img src="${company.logo}" alt="${company.brand} logo" width="220" height="56" loading="lazy" decoding="async">
+    <p class="cb-made">Developed by Burhan Nexus</p>
+    <p class="cb-contact"><a href="${telLink()}">${icon('phone', { size: 16 })} 0347-5093446</a><a href="mailto:${contact.email}">${icon('mail', { size: 16 })} ${contact.email}</a></p>
+    <div class="btn-row center"><a class="btn btn-ghost" href="/products/">More Burhan Nexus software</a><a class="btn btn-ghost" href="/contact/">Contact us</a></div>
+  </div>
+</section>
+</div>`;
+  return page({
+    path: '/products/cash-book/',
+    title: 'Burhan Nexus Cash Book: Free Offline Cash Book & Loan Manager for Android (APK)',
+    description: 'Download Burhan Nexus Cash Book for free: a private, offline Android app for daily cash in and cash out, automatic running balance, negative balance, loans, reports and backup.',
+    image: I + 'og.jpg',
+    schema: [ld],
+    body,
+  });
+}
