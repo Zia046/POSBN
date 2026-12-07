@@ -76,7 +76,8 @@
   <img src="/assets/img/logo.png" alt="Burhan Nexus">
   <h1>Comments &amp; Reviews · Admin</h1>
   <p>Enter your owner key to manage comments, ratings and notifications.</p>
-  <input type="password" id="keyInput" placeholder="Owner key" autocomplete="current-password">
+  <input type="password" id="keyInput" placeholder="Owner key (BN-…)" autocomplete="current-password" autocapitalize="characters" spellcheck="false">
+  <label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:13px;color:var(--muted)"><input type="checkbox" id="showKey" style="width:auto"> Show key</label>
   <div style="margin-top:12px"><button class="primary" id="loginBtn" style="width:100%;justify-content:center">Login</button></div>
   <div id="loginErr" class="err"></div>
   <p style="margin-top:18px"><a href="/admin/">← Website admin panel</a></p>
@@ -146,9 +147,15 @@
   $('#loginBtn').onclick = function () {
     var k = $('#keyInput').value.trim(); if (!k) return;
     key = k;
-    call({ action: 'checkOwner' }).then(function () { try { localStorage.setItem(KEY, key); } catch (e) {} showApp(true); refresh(); })
-      .catch(function () { $('#loginErr').textContent = 'Wrong owner key.'; key = ''; });
+    $('#loginErr').textContent = 'Checking…';
+    call({ action: 'checkOwner' }).then(function () { try { localStorage.setItem(KEY, key); } catch (e) {} $('#loginErr').textContent = ''; showApp(true); refresh(); })
+      .catch(function (e) {
+        $('#loginErr').textContent = /owner key/i.test(e.message) ? 'Wrong owner key. Please check it (it has 15 characters, e.g. BN-XXXXXXXXXXXX).'
+          : 'The comments server is not responding (' + e.message + '). Please try again in a minute.';
+        key = '';
+      });
   };
+  $('#showKey').onchange = function () { $('#keyInput').type = this.checked ? 'text' : 'password'; };
   $('#keyInput').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('#loginBtn').click(); });
   $('#logoutBtn').onclick = function () { try { localStorage.removeItem(KEY); } catch (e) {} key = ''; location.reload(); };
   $$('nav.tabs button').forEach(function (b) {

@@ -25,7 +25,8 @@ export const clean = (s, max) => String(s ?? '')
   .replace(/<[^>]*>/g, '')
   .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
   .replace(/\r\n?/g, '\n').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
-export const isOwner = (key) => !!key && sha(String(key).trim()) === OWNER_KEY_SHA256;
+// Forgiving: spaces and lower/upper case do not matter (keys are uppercase).
+export const isOwner = (key) => !!key && sha(String(key).replace(/\s+/g, '').toUpperCase()) === OWNER_KEY_SHA256;
 
 export function validMobile(m) {
   const d = String(m).replace(/[\s\-().]/g, '');
