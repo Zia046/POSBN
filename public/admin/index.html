@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin Panel · Burhan Nexus</title>
+<link rel="icon" href="/assets/img/favicon.png">
+<style>
+  :root{--bg:#0b1220;--panel:#111a2e;--panel2:#16213a;--line:#24314f;--text:#e6ecf7;--muted:#93a3c0;--blue:#2f7bff;--red:#e53945;--green:#22c55e;--amber:#f59e0b;--radius:10px}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Nastaliq Urdu",sans-serif;background:var(--bg);color:var(--text);font-size:15px}
+  a{color:#7fb0ff}
+  button,.btn{font:inherit;border:1px solid var(--line);background:var(--panel2);color:var(--text);padding:8px 14px;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+  button:hover,.btn:hover{border-color:#3b4d75}
+  button.primary{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:600}
+  button.danger{background:transparent;border-color:#5a2430;color:#ff8a94}
+  button.small{padding:4px 9px;font-size:13px}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  input[type=text],input[type=password],input[type=number],textarea,select{width:100%;font:inherit;background:#0a1020;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+  textarea{min-height:70px;resize:vertical;line-height:1.45}
+  input:focus,textarea:focus,select:focus{outline:2px solid #2f7bff55;border-color:var(--blue)}
+  .hidden{display:none!important}
+  /* login */
+  #login{max-width:460px;margin:8vh auto;padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+  #login img{height:54px;display:block;margin:0 auto 14px}
+  #login h1{font-size:20px;text-align:center;margin:0 0 6px}
+  #login p{color:var(--muted);font-size:14px;line-height:1.55}
+  #login label{display:block;margin:14px 0 6px;font-weight:600}
+  #login details{margin-top:14px;color:var(--muted);font-size:14px}
+  #login ol{padding-left:20px;line-height:1.7}
+  .err{color:#ff8a94;margin-top:10px;font-size:14px}
+  /* app */
+  header{position:sticky;top:0;z-index:10;display:flex;align-items:center;gap:14px;padding:10px 18px;background:#0a0f1ccc;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  header img{height:34px}
+  header .title{font-weight:700;margin-right:auto}
+  nav.tabs{display:flex;gap:6px}
+  nav.tabs button.active{background:var(--blue);border-color:var(--blue);color:#fff}
+  #pendingBadge{background:var(--amber);color:#111;border-radius:999px;padding:1px 8px;font-size:12px;font-weight:700}
+  main{display:flex;min-height:calc(100vh - 58px)}
+  aside{width:230px;flex:none;border-right:1px solid var(--line);padding:14px;background:var(--panel)}
+  aside button{width:100%;justify-content:flex-start;margin-bottom:6px;background:transparent;border-color:transparent}
+  aside button.active{background:var(--panel2);border-color:var(--line);color:#fff}
+  .content{flex:1;padding:20px 26px;max-width:1100px}
+  .content h2{margin:0 0 4px}
+  .hint{color:var(--muted);font-size:13px;margin:0 0 16px}
+  .field{margin:0 0 14px}
+  .field>label{display:block;font-size:13px;font-weight:600;color:#b9c6df;margin-bottom:5px}
+  .obj{border-left:2px solid var(--line);padding-left:14px;margin:6px 0 4px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin:0 0 10px}
+  .card>.head{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;user-select:none}
+  .card>.head .name{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .card>.head .idx{color:var(--muted);font-size:12px;min-width:22px}
+  .card>.body{padding:6px 14px 12px;border-top:1px solid var(--line)}
+  .arr-strings .row{display:flex;gap:6px;margin-bottom:6px}
+  .arr-strings .row textarea,.arr-strings .row input{flex:1}
+  .img-row{display:flex;gap:10px;align-items:center}
+  .img-row img{height:48px;max-width:120px;object-fit:contain;background:#000;border-radius:6px;border:1px solid var(--line)}
+  .img-row input{flex:1}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+  th{color:var(--muted);font-weight:600}
+  td.actions{white-space:nowrap;text-align:right}
+  td img{height:36px;max-width:80px;object-fit:contain;background:#000;border-radius:4px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .toolbar select{width:auto}
+  #codeArea{min-height:65vh;font-family:Consolas,"Cascadia Mono",monospace;font-size:13px;white-space:pre;tab-size:2}
+  .pending-list li{margin:4px 0}
+  .tag{font-size:11px;padding:1px 6px;border-radius:5px;margin-right:6px;font-weight:700}
+  .tag.add{background:#14532d;color:#86efac}.tag.del{background:#5a2430;color:#ff8a94}.tag.edit{background:#1e3a8a;color:#93c5fd}
+  #toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111a2e;border:1px solid var(--line);padding:10px 16px;border-radius:10px;box-shadow:0 8px 30px #0008;z-index:50;max-width:90vw}
+  #busy{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;z-index:60;font-size:16px}
+  .status-box{padding:14px;border-radius:10px;background:var(--panel);border:1px solid var(--line);margin-top:14px;line-height:1.6}
+  .ok{color:#86efac}.warn{color:#fcd34d}
+  @media (max-width:800px){main{flex-direction:column}aside{width:auto;border-right:0;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px}aside button{width:auto;margin:0}.content{padding:14px}}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<section id="login" class="hidden">
+  <img src="/assets/img/logo.png" alt="Burhan Nexus">
+  <h1>Website Admin Panel</h1>
+  <p>Login with your GitHub access token. Changes you save here are published to GitHub, and Netlify updates the live website in about 1–2 minutes.</p>
+  <label for="tokenInput">GitHub token</label>
+  <input id="tokenInput" type="password" autocomplete="off" placeholder="github_pat_...">
+  <label style="font-weight:400;display:flex;gap:8px;align-items:center"><input id="rememberInput" type="checkbox" checked style="width:auto"> Remember on this device</label>
+  <div style="margin-top:14px"><button class="primary" id="loginBtn" style="width:100%;justify-content:center">Login</button></div>
+  <div id="loginErr" class="err"></div>
+  <details>
+    <summary>Token kaise banayein? (How to create a token)</summary>
+    <ol>
+      <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com → Settings → Fine-grained tokens → Generate new token</a></li>
+      <li>Name: <b>Website Admin</b>, Expiration: 1 year</li>
+      <li>Repository access: <b>Only select repositories → POSBN</b></li>
+      <li>Permissions → Repository → <b>Contents: Read and write</b></li>
+      <li>Generate, copy the token and paste it above. Kisi ko na dikhayein.</li>
+    </ol>
+  </details>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="hidden">
+  <header>
+    <img src="/assets/img/logo.png" alt="Burhan Nexus">
+    <span class="title">Admin Panel</span>
+    <nav class="tabs">
+      <button data-tab="content" class="active">Content</button>
+      <button data-tab="files">Files</button>
+      <button data-tab="code">Code</button>
+      <button data-tab="publish">Publish <span id="pendingBadge" class="hidden">0</span></button>
+    </nav>
+    <a class="btn" id="viewSite" href="/" target="_blank" rel="noopener">View site ↗</a>
+    <button class="small" id="logoutBtn">Logout</button>
+  </header>
+
+  <main id="tab-content">
+    <aside id="sectionList"></aside>
+    <div class="content" id="sectionEditor"></div>
+  </main>
+
+  <main id="tab-files" class="hidden">
+    <div class="content" style="max-width:none">
+      <h2>Files &amp; Downloads</h2>
+      <p class="hint">Images, screenshots and download files (installers, APKs). Upload a file with the same name to replace it. Files up to ~90 MB.</p>
+      <div class="toolbar">
+        <label>Folder:</label>
+        <select id="folderSelect"></select>
+        <button id="uploadBtn" class="primary">Upload file(s)</button>
+        <input type="file" id="uploadInput" multiple class="hidden">
+        <button id="newFolderBtn">New folder</button>
+      </div>
+      <table><thead><tr><th></th><th>Name</th><th>Size</th><th>Link</th><th></th></tr></thead><tbody id="fileRows"></tbody></table>
+    </div>
+  </main>
+
+  <main id="tab-code" class="hidden">
+    <div class="content" style="max-width:none">
+      <h2>Code editor (advanced)</h2>
+      <p class="hint">Edit any text file of the website directly: page templates (site/pages.mjs), layout, CSS, netlify.toml. A mistake here can stop the site from building; Netlify then keeps the old version live.</p>
+      <div class="toolbar">
+        <select id="codeSelect"></select>
+        <button id="codeStage" class="primary">Keep changes</button>
+        <button id="codeRevert">Undo changes</button>
+      </div>
+      <textarea id="codeArea" spellcheck="false"></textarea>
+    </div>
+  </main>
+
+  <main id="tab-publish" class="hidden">
+    <div class="content">
+      <h2>Publish changes</h2>
+      <p class="hint">Nothing goes live until you press <b>Save &amp; Publish</b>. All changes below are sent in one go.</p>
+      <ul class="pending-list" id="pendingList"></ul>
+      <div class="field"><label>Short note about this change (optional)</label><input type="text" id="commitMsg" placeholder="e.g. Updated LMS price"></div>
+      <div class="toolbar">
+        <button class="primary" id="publishBtn">Save &amp; Publish</button>
+        <button class="danger" id="discardBtn">Discard all changes</button>
+      </div>
+      <div id="publishStatus"></div>
+    </div>
+  </main>
+</div>
+
+<div id="toast" class="hidden"></div>
+<div id="busy" class="hidden"><span id="busyText">Please wait…</span></div>
+
+<script>
+(() => {
+'use strict';
+const OWNER = 'Zia046', REPO = 'POSBN', BRANCH = 'main';
+const CONTENT_PATH = 'site/content.json';
+const API = 'https://api.github.com';
+const TOKEN_KEY = 'bn_admin_token';
+
+const $ = (s, r = document) => r.querySelector(s);
+const el = (tag, props = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (k === 'class') n.className = v;
+    else if (k.startsWith('on')) n.addEventListener(k.slice(2), v);
+    else if (k in n && k !== 'list') n[k] = v;
+    else n.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) n.append(c);
+  return n;
+};
+
+let token = '';
+let tree = [];            // [{path, sha, size, type}]
+let baseCommit = '';
+let content = null;       // parsed content.json
+let contentSha = '';
+let contentOriginal = '';
+const pending = new Map(); // path -> {kind:'edit'|'add'|'del', b64?, text?, size?}
+let currentSection = null;
+
+// ---------- helpers ----------
+const toast = (msg, ms = 3500) => { const t = $('#toast'); t.textContent = msg; t.classList.remove('hidden'); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.add('hidden'), ms); };
+const busy = (msg) => { $('#busyText').textContent = msg || 'Please wait…'; $('#busy').classList.toggle('hidden', !msg); };
+const fmtSize = (b) => b == null ? '' : b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : b > 1024 ? Math.round(b / 1024) + ' KB' : b + ' B';
+const bytesToB64 = (bytes) => { let s = ''; const CH = 0x8000; for (let i = 0; i < bytes.length; i += CH) s += String.fromCharCode.apply(null, bytes.subarray(i, i + CH)); return btoa(s); };
+const b64ToText = (b64) => { const bin = atob(b64.replace(/\n/g, '')); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return new TextDecoder().decode(u); };
+const textToB64 = (t) => bytesToB64(new TextEncoder().encode(t));
+const humanize = (k) => String(k).replace(/([a-z])([A-Z])/g, '$1 $2').replace(/[_-]/g, ' ').replace(/^./, (c) => c.toUpperCase());
+const isImagePath = (v) => typeof v === 'string' && /\.(png|jpe?g|webp|gif|svg)$/i.test(v);
+const sitePath = (repoPath) => repoPath.startsWith('public/') ? repoPath.slice(6) : null;
+
+async function gh(path, opts = {}) {
+  const res = await fetch(API + path, {
+    ...opts,
+    headers: { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', ...(opts.body ? { 'Content-Type': 'application/json' } : {}), ...(opts.headers || {}) },
+  });
+  if (!res.ok) {
+    let msg = res.status + ' ' + res.statusText;
+    try { const j = await res.json(); if (j.message) msg += ': ' + j.message; } catch {}
+    const e = new Error(msg); e.status = res.status; throw e;
+  }
+  return res.status === 204 ? null : res.json();
+}
+
+async function loadTree() {
+  const ref = await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
+  baseCommit = ref.object.sha;
+  const commit = await gh(`/repos/${OWNER}/${REPO}/git/commits/${baseCommit}`);
+  const t = await gh(`/repos/${OWNER}/${REPO}/git/trees/${commit.tree.sha}?recursive=1`);
+  tree = t.tree.filter((x) => x.type === 'blob');
+}
+async function readText(path) {
+  const p = pending.get(path);
+  if (p && p.text != null) return p.text;
+  const entry = tree.find((x) => x.path === path);
+  if (!entry) throw new Error('File not found: ' + path);
+  const blob = await gh(`/repos/${OWNER}/${REPO}/git/blobs/${entry.sha}`);
+  return b64ToText(blob.content);
+}
+
+// ---------- pending changes ----------
+function setPending(path, change) {
+  if (change == null) pending.delete(path); else pending.set(path, change);
+  const n = pending.size;
+  const badge = $('#pendingBadge');
+  badge.textContent = n; badge.classList.toggle('hidden', n === 0);
+  renderPending();
+}
+function markContentDirty() {
+  const text = JSON.stringify(content, null, 2) + '\n';
+  if (text === contentOriginal) setPending(CONTENT_PATH, null);
+  else setPending(CONTENT_PATH, { kind: 'edit', text, label: 'Website content (texts, products, downloads, FAQs)' });
+}
+function renderPending() {
+  const ul = $('#pendingList'); ul.replaceChildren();
+  if (!pending.size) { ul.append(el('li', { class: 'hint' }, 'No unsaved changes.')); return; }
+  for (const [path, c] of pending) {
+    ul.append(el('li', {}, el('span', { class: 'tag ' + (c.kind === 'del' ? 'del' : c.kind === 'add' ? 'add' : 'edit') }, c.kind === 'del' ? 'DELETE' : c.kind === 'add' ? 'NEW' : 'EDIT'), c.label || path, c.size ? ' (' + fmtSize(c.size) + ')' : '',
+      ' ', el('button', { class: 'small', onclick: () => { if (path === CONTENT_PATH) { content = JSON.parse(contentOriginal); renderSections(); } setPending(path, null); if (!$('#tab-files').classList.contains('hidden')) renderFiles(); } }, 'Undo')));
+  }
+}
+window.addEventListener('beforeunload', (e) => { if (pending.size) { e.preventDefault(); e.returnValue = ''; } });
+
+// ---------- login ----------
+async function tryLogin(t, remember) {
+  token = t.trim();
+  busy('Logging in…');
+  try {
+    const repo = await gh(`/repos/${OWNER}/${REPO}`);
+    if (!repo.permissions || !repo.permissions.push) throw new Error('This token can read but not write. Give it "Contents: Read and write".');
+    if (remember) localStorage.setItem(TOKEN_KEY, token); else sessionStorage.setItem(TOKEN_KEY, token);
+    await loadAll();
+    $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  } catch (e) {
+    localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY);
+    $('#login').classList.remove('hidden'); $('#app').classList.add('hidden');
+    $('#loginErr').textContent = e.status === 401 ? 'Token is wrong or expired.' : e.status === 404 ? 'This token has no access to the POSBN repository.' : e.message;
+  } finally { busy(); }
+}
+async function loadAll() {
+  await loadTree();
+  const entry = tree.find((x) => x.path === CONTENT_PATH);
+  contentSha = entry ? entry.sha : '';
+  contentOriginal = await readText(CONTENT_PATH);
+  content = JSON.parse(contentOriginal);
+  if (content.siteUrl) $('#viewSite').href = content.siteUrl;
+  renderSections(); renderFolders(); renderCodeList(); renderPending();
+}
+$('#loginBtn').onclick = () => tryLogin($('#tokenInput').value, $('#rememberInput').checked);
+$('#tokenInput').onkeydown = (e) => { if (e.key === 'Enter') $('#loginBtn').click(); };
+$('#logoutBtn').onclick = () => { if (pending.size && !confirm('You have unsaved changes. Logout anyway?')) return; pending.clear(); localStorage.removeItem(TOKEN_KEY); sessionStorage.removeItem(TOKEN_KEY); location.reload(); };
+
+// ---------- tabs ----------
+document.querySelectorAll('nav.tabs button').forEach((b) => b.onclick = () => {
+  document.querySelectorAll('nav.tabs button').forEach((x) => x.classList.toggle('active', x === b));
+  for (const id of ['content', 'files', 'code', 'publish']) $('#tab-' + id).classList.toggle('hidden', id !== b.dataset.tab);
+  if (b.dataset.tab === 'files') renderFiles();
+});
+
+// ---------- CONTENT EDITOR ----------
+const SECTION_NAMES = { siteUrl: 'Website address', founder: 'Founder (About me)', company: 'Company info', contact: 'Contact details', analytics: 'Google Analytics', form: 'Contact form', products: 'Products', services: 'Services', process: 'How we work', why: 'Why choose us', solutions: 'Solutions / Industries', downloads: 'Downloads', faqGroups: 'FAQs' };
+const SECTION_HINTS = { products: 'Each product has its own page. Leave a value empty to hide it.', downloads: 'Version, size and file link shown on the Downloads page. Upload the file in the Files tab, then put its link (e.g. /downloads/MyApp.exe) in "Url".', siteUrl: 'Only change this after the Netlify site name is changed.' };
+
+function renderSections() {
+  const list = $('#sectionList'); list.replaceChildren();
+  const keys = Object.keys(content);
+  if (!currentSection || !keys.includes(currentSection)) currentSection = keys.includes('company') ? 'company' : keys[0];
+  for (const k of keys) list.append(el('button', { class: k === currentSection ? 'active' : '', onclick: () => { currentSection = k; renderSections(); } }, SECTION_NAMES[k] || humanize(k)));
+  const ed = $('#sectionEditor'); ed.replaceChildren(
+    el('h2', {}, SECTION_NAMES[currentSection] || humanize(currentSection)),
+    el('p', { class: 'hint' }, SECTION_HINTS[currentSection] || 'Edit the fields, then go to Publish to make them live.'),
+  );
+  const holder = el('div');
+  renderValue(content, currentSection, holder, true);
+  ed.append(holder);
+}
+
+function itemTitle(v, i) {
+  if (v && typeof v === 'object') for (const k of ['name', 'title', 'short', 'q', 'label', 'product', 'slug']) if (typeof v[k] === 'string' && v[k]) return v[k];
+  if (typeof v === 'string') return v.slice(0, 80) || '(empty)';
+  return 'Item ' + (i + 1);
+}
+function blankLike(v) {
+  if (Array.isArray(v)) return [];
+  if (v && typeof v === 'object') { const o = {}; for (const k of Object.keys(v)) o[k] = blankLike(v[k]); return o; }
+  if (typeof v === 'number') return 0;
+  if (typeof v === 'boolean') return false;
+  return '';
+}
+
+// renders parent[key] into container
+function renderValue(parent, key, container, top = false) {
+  const v = parent[key];
+  if (Array.isArray(v)) return renderArray(parent, key, container);
+  if (v && typeof v === 'object') {
+    const box = top ? container : el('div', { class: 'obj' });
+    for (const k of Object.keys(v)) {
+      const f = el('div', { class: 'field' });
+      const sub = v[k];
+      f.append(el('label', {}, humanize(k)));
+      renderValue(v, k, f);
+      box.append(f);
+    }
+    if (!top) container.append(box);
+    return;
+  }
+  if (top) { const f = el('div', { class: 'field' }); container.append(f); container = f; }
+  container.append(scalarInput(parent, key));
+}
+
+function scalarInput(parent, key) {
+  const v = parent[key];
+  if (typeof v === 'boolean') {
+    return el('input', { type: 'checkbox', checked: v, style: 'width:auto', onchange: (e) => { parent[key] = e.target.checked; markContentDirty(); } });
+  }
+  if (typeof v === 'number') {
+    return el('input', { type: 'number', value: v, oninput: (e) => { parent[key] = Number(e.target.value); markContentDirty(); } });
+  }
+  const s = v == null ? '' : String(v);
+  if (isImagePath(s) || /^(photo|image|img|logo|og|screenshot)/i.test(String(key))) return imageInput(parent, key);
+  const long = s.length > 90 || s.includes('\n');
+  const inp = long ? el('textarea', { rows: Math.min(10, Math.ceil(s.length / 95) + 1) }) : el('input', { type: 'text' });
+  inp.value = s;
+  inp.addEventListener('input', () => { parent[key] = inp.value; markContentDirty(); });
+  return inp;
+}
+
+function imageInput(parent, key) {
+  const inp = el('input', { type: 'text', value: parent[key] || '' });
+  const img = el('img', { alt: '' });
+  const refresh = () => { const p = inp.value; if (isImagePath(p)) { img.src = previewUrl(p); img.classList.remove('hidden'); } else img.classList.add('hidden'); };
+  inp.addEventListener('input', () => { parent[key] = inp.value; markContentDirty(); refresh(); });
+  const file = el('input', { type: 'file', accept: 'image/*', class: 'hidden' });
+  file.onchange = async () => {
+    const f = file.files[0]; if (!f) return;
+    const repoPath = await stageUpload(f, 'public/assets/img/uploads');
+    inp.value = '/' + repoPath.slice(7); parent[key] = inp.value; markContentDirty(); refresh();
+  };
+  refresh();
+  return el('div', { class: 'img-row' }, img, inp, el('button', { class: 'small', onclick: () => file.click() }, 'Upload image'), file);
+}
+const localPreviews = new Map();
+function previewUrl(sitePathStr) {
+  const repoPath = 'public' + sitePathStr;
+  if (localPreviews.has(repoPath)) return localPreviews.get(repoPath);
+  return sitePathStr;
+}
+
+function renderArray(parent, key, container) {
+  const arr = parent[key];
+  const allStrings = arr.every((x) => typeof x === 'string');
+  const wrap = el('div', {});
+  container.append(wrap);
+  const redraw = () => { wrap.replaceChildren(); draw(); };
+  const move = (i, d) => { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; markContentDirty(); redraw(); };
+  const draw = () => {
+    if (allStrings) {
+      const box = el('div', { class: 'arr-strings' });
+      arr.forEach((s, i) => {
+        const long = s.length > 90;
+        const inp = long ? el('textarea', { rows: Math.min(6, Math.ceil(s.length / 95) + 1) }) : el('input', { type: 'text' });
+        inp.value = s;
+        inp.addEventListener('input', () => { arr[i] = inp.value; markContentDirty(); });
+        box.append(el('div', { class: 'row' }, inp,
+          el('button', { class: 'small', title: 'Move up', onclick: () => move(i, -1) }, '↑'),
+          el('button', { class: 'small', title: 'Move down', onclick: () => move(i, 1) }, '↓'),
+          el('button', { class: 'small danger', title: 'Remove', onclick: () => { arr.splice(i, 1); markContentDirty(); redraw(); } }, '✕')));
+      });
+      box.append(el('button', { class: 'small', onclick: () => { arr.push(''); markContentDirty(); redraw(); } }, '+ Add line'));
+      wrap.append(box);
+      return;
+    }
+    arr.forEach((item, i) => {
+      const body = el('div', { class: 'body hidden' });
+      const name = el('span', { class: 'name' }, itemTitle(item, i));
+      const card = el('div', { class: 'card' },
+        el('div', { class: 'head', onclick: (e) => { if (e.target.closest('button')) return; body.classList.toggle('hidden'); if (!body.childNodes.length) fill(); } },
+          el('span', { class: 'idx' }, (i + 1) + '.'), name,
+          el('button', { class: 'small', title: 'Move up', onclick: () => move(i, -1) }, '↑'),
+          el('button', { class: 'small', title: 'Move down', onclick: () => move(i, 1) }, '↓'),
+          el('button', { class: 'small', title: 'Duplicate', onclick: () => { arr.splice(i + 1, 0, JSON.parse(JSON.stringify(item))); markContentDirty(); redraw(); } }, 'Copy'),
+          el('button', { class: 'small danger', title: 'Delete', onclick: () => { if (confirm('Delete "' + itemTitle(item, i) + '"?')) { arr.splice(i, 1); markContentDirty(); redraw(); } } }, 'Delete')),
+        body);
+      const fill = () => { renderValue(arr, i, body, item && typeof item === 'object' && !Array.isArray(item)); body.addEventListener('input', () => { name.textContent = itemTitle(arr[i], i); }); };
+      wrap.append(card);
+    });
+    wrap.append(el('button', { class: 'small', onclick: () => { arr.push(arr.length ? blankLike(arr[arr.length - 1]) : ''); markContentDirty(); redraw(); const cards = wrap.querySelectorAll('.card .head'); if (cards.length) cards[cards.length - 1].click(); } }, '+ Add new'));
+  };
+  draw();
+}
+
+// ---------- FILES ----------
+const FILE_ROOT = 'public/';
+function folders() {
+  const set = new Set(['public/downloads', 'public/assets/img', 'public/assets/screenshots', 'public/assets/img/uploads']);
+  for (const f of tree) if (f.path.startsWith(FILE_ROOT)) { const d = f.path.slice(0, f.path.lastIndexOf('/')); if (!/\/(css|js)$/.test(d) && d !== 'public/admin') set.add(d); }
+  for (const p of pending.keys()) if (p.startsWith(FILE_ROOT)) set.add(p.slice(0, p.lastIndexOf('/')));
+  return [...set].sort();
+}
+function renderFolders() {
+  const sel = $('#folderSelect'); const cur = sel.value || 'public/downloads';
+  sel.replaceChildren(...folders().map((d) => el('option', { value: d, selected: d === cur }, d.slice(7) || '/')));
+  sel.onchange = renderFiles;
+}
+function renderFiles() {
+  renderFolders();
+  const dir = $('#folderSelect').value;
+  const rows = $('#fileRows'); rows.replaceChildren();
+  const files = new Map();
+  for (const f of tree) if (f.path.startsWith(dir + '/') && !f.path.slice(dir.length + 1).includes('/')) files.set(f.path, { size: f.size });
+  for (const [p, c] of pending) if (p.startsWith(dir + '/') && !p.slice(dir.length + 1).includes('/') && c.kind !== 'del') files.set(p, { size: c.size, isNew: true });
+  if (!files.size) rows.append(el('tr', {}, el('td', { colspan: 5, class: 'hint' }, 'This folder is empty. Upload a file.')));
+  for (const [p, info] of [...files].sort()) {
+    const name = p.slice(dir.length + 1);
+    const link = '/' + p.slice(7);
+    const c = pending.get(p);
+    const deleted = c && c.kind === 'del';
+    rows.append(el('tr', { style: deleted ? 'opacity:.45;text-decoration:line-through' : '' },
+      el('td', {}, isImagePath(name) ? el('img', { src: localPreviews.get(p) || link, alt: '' }) : ''),
+      el('td', {}, name, c ? el('span', { class: 'tag ' + (deleted ? 'del' : 'add'), style: 'margin-left:8px' }, deleted ? 'WILL DELETE' : 'NOT PUBLISHED') : ''),
+      el('td', {}, fmtSize(info.size)),
+      el('td', {}, el('code', {}, link)),
+      el('td', { class: 'actions' },
+        el('button', { class: 'small', onclick: () => { navigator.clipboard && navigator.clipboard.writeText(link); toast('Link copied: ' + link); } }, 'Copy link'),
+        ' ',
+        el('button', { class: 'small', onclick: () => replaceFile(p) }, 'Replace'),
+        ' ',
+        deleted ? el('button', { class: 'small', onclick: () => { setPending(p, null); renderFiles(); } }, 'Keep')
+          : el('button', { class: 'small danger', onclick: () => { if (!confirm('Delete ' + name + '?')) return; if (c && c.kind === 'add' && !tree.find((x) => x.path === p)) setPending(p, null); else setPending(p, { kind: 'del', label: 'Delete ' + p.slice(7) }); renderFiles(); } }, 'Delete'))));
+  }
+}
+async function stageUpload(file, dir, exactPath) {
+  if (file.size > 95 * 1048576) { alert(file.name + ' is larger than 95 MB. GitHub does not accept files this big.'); throw new Error('too big'); }
+  busy('Reading ' + file.name + '…');
+  try {
+    const buf = new Uint8Array(await file.arrayBuffer());
+    const safe = file.name.replace(/[^A-Za-z0-9._-]+/g, '-');
+    const path = exactPath || dir + '/' + safe;
+    const exists = tree.find((x) => x.path === path);
+    setPending(path, { kind: exists ? 'edit' : 'add', b64: bytesToB64(buf), size: file.size, label: (exists ? 'Replace ' : 'Upload ') + path.slice(7) });
+    if (file.type.startsWith('image/')) localPreviews.set(path, URL.createObjectURL(file));
+    return path;
+  } finally { busy(); }
+}
+function replaceFile(path) {
+  const inp = el('input', { type: 'file' });
+  inp.onchange = async () => { if (inp.files[0]) { await stageUpload(inp.files[0], null, path); renderFiles(); toast('Ready. Go to Publish to make it live.'); } };
+  inp.click();
+}
+$('#uploadBtn').onclick = () => $('#uploadInput').click();
+$('#uploadInput').onchange = async (e) => {
+  const dir = $('#folderSelect').value;
+  for (const f of e.target.files) { try { await stageUpload(f, dir); } catch {} }
+  e.target.value = ''; renderFiles(); toast('Ready. Go to Publish to make it live.');
+};
+$('#newFolderBtn').onclick = () => {
+  const n = prompt('New folder name (inside ' + $('#folderSelect').value.slice(7) + '):');
+  if (!n) return;
+  const d = $('#folderSelect').value + '/' + n.replace(/[^A-Za-z0-9._-]+/g, '-');
+  const sel = $('#folderSelect'); sel.append(el('option', { value: d }, d.slice(7))); sel.value = d; renderFiles();
+};
+
+// ---------- CODE ----------
+const TEXT_EXT = /\.(mjs|js|cjs|json|css|html|toml|md|txt|xml|svg)$/i;
+let codeOriginal = '';
+function renderCodeList() {
+  const sel = $('#codeSelect');
+  const files = tree.map((f) => f.path).filter((p) => TEXT_EXT.test(p) && !p.startsWith('public/admin/')).sort();
+  sel.replaceChildren(...files.map((p) => el('option', { value: p }, p)));
+  if (files.includes('site/pages.mjs')) sel.value = 'site/pages.mjs';
+  sel.onchange = loadCode; loadCode();
+}
+async function loadCode() {
+  const p = $('#codeSelect').value; if (!p) return;
+  if (p === CONTENT_PATH) markContentDirty();
+  $('#codeArea').value = 'Loading…';
+  try {
+    const entry = tree.find((x) => x.path === p);
+    codeOriginal = entry ? b64ToText((await gh(`/repos/${OWNER}/${REPO}/git/blobs/${entry.sha}`)).content) : '';
+    const c = pending.get(p);
+    $('#codeArea').value = c && c.text != null ? c.text : codeOriginal;
+  } catch (e) { $('#codeArea').value = 'Could not load: ' + e.message; }
+}
+$('#codeStage').onclick = () => {
+  const p = $('#codeSelect').value, text = $('#codeArea').value;
+  if (p === CONTENT_PATH) { try { content = JSON.parse(text); } catch (e) { alert('content.json has a mistake: ' + e.message); return; } markContentDirty(); renderSections(); toast('Kept. Go to Publish.'); return; }
+  setPending(p, text === codeOriginal ? null : { kind: 'edit', text, label: 'Edit ' + p });
+  toast(text === codeOriginal ? 'No changes.' : 'Kept. Go to Publish.');
+};
+$('#codeRevert').onclick = () => { const p = $('#codeSelect').value; if (p !== CONTENT_PATH) setPending(p, null); $('#codeArea').value = codeOriginal; };
+$('#codeArea').addEventListener('keydown', (e) => { if (e.key === 'Tab') { e.preventDefault(); const t = e.target, s = t.selectionStart; t.setRangeText('  ', s, t.selectionEnd, 'end'); } });
+
+// ---------- PUBLISH ----------
+async function publish() {
+  if (!pending.size) { toast('Nothing to publish.'); return; }
+  const msgNote = $('#commitMsg').value.trim();
+  busy('Checking for other changes…');
+  try {
+    const ref = await gh(`/repos/${OWNER}/${REPO}/git/ref/heads/${BRANCH}`);
+    const head = ref.object.sha;
+    const headCommit = await gh(`/repos/${OWNER}/${REPO}/git/commits/${head}`);
+    if (head !== baseCommit && pending.has(CONTENT_PATH)) {
+      const t = await gh(`/repos/${OWNER}/${REPO}/git/trees/${headCommit.tree.sha}?recursive=1`);
+      const now = t.tree.find((x) => x.path === CONTENT_PATH);
+      if (now && now.sha !== contentSha && !confirm('Website content was changed somewhere else (e.g. on GitHub) after you opened this panel. Publishing will replace those changes with yours. Continue?')) return;
+    }
+    const entries = [];
+    let i = 0;
+    for (const [path, c] of pending) {
+      i++;
+      if (c.kind === 'del') { entries.push({ path, mode: '100644', type: 'blob', sha: null }); continue; }
+      busy(`Uploading ${i} of ${pending.size}: ${path.split('/').pop()}${c.size > 5e6 ? ' (' + fmtSize(c.size) + ', this can take a few minutes)' : ''}`);
+      const blob = await gh(`/repos/${OWNER}/${REPO}/git/blobs`, { method: 'POST', body: JSON.stringify({ content: c.b64 != null ? c.b64 : textToB64(c.text), encoding: 'base64' }) });
+      entries.push({ path, mode: '100644', type: 'blob', sha: blob.sha });
+    }
+    busy('Publishing…');
+    const newTree = await gh(`/repos/${OWNER}/${REPO}/git/trees`, { method: 'POST', body: JSON.stringify({ base_tree: headCommit.tree.sha, tree: entries }) });
+    const message = (msgNote || 'Update website') + ' (via Admin Panel)';
+    const commit = await gh(`/repos/${OWNER}/${REPO}/git/commits`, { method: 'POST', body: JSON.stringify({ message, tree: newTree.sha, parents: [head] }) });
+    await gh(`/repos/${OWNER}/${REPO}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: JSON.stringify({ sha: commit.sha }) });
+    pending.clear(); localPreviews.clear(); $('#commitMsg').value = '';
+    await loadAll();
+    setPending('__none__', null);
+    watchDeploy(commit.sha);
+  } catch (e) {
+    alert('Publish failed: ' + e.message + '\n\nYour changes are still here. Try again.');
+  } finally { busy(); }
+}
+async function watchDeploy(sha) {
+  const box = $('#publishStatus');
+  const set = (html, cls) => { box.replaceChildren(el('div', { class: 'status-box ' + (cls || '') }, ...html)); };
+  set(['✔ Saved to GitHub. Netlify is now building the website… (usually 1–2 minutes)'], 'ok');
+  for (let n = 0; n < 40; n++) {
+    await new Promise((r) => setTimeout(r, 9000));
+    try {
+      const st = await gh(`/repos/${OWNER}/${REPO}/commits/${sha}/status`);
+      const nf = st.statuses.find((s) => /netlify/i.test(s.context));
+      if (!nf) continue;
+      if (nf.state === 'success') { set(['✔ Live! The website has been updated. ', el('a', { href: content.siteUrl || '/', target: '_blank' }, 'Open website ↗')], 'ok'); return; }
+      if (nf.state === 'failure' || nf.state === 'error') { set(['✖ Netlify could not build this change, so the old website is still live. Undo the last change in the Code tab or contact your developer. ', nf.target_url ? el('a', { href: nf.target_url, target: '_blank' }, 'See build log ↗') : ''], 'warn'); return; }
+    } catch {}
+  }
+  set(['✔ Saved. Open the website in a couple of minutes to see the changes (press Ctrl+F5 to refresh).'], 'ok');
+}
+$('#publishBtn').onclick = publish;
+$('#discardBtn').onclick = () => { if (!pending.size || !confirm('Discard all unsaved changes?')) return; pending.clear(); localPreviews.clear(); content = JSON.parse(contentOriginal); renderSections(); setPending('__none__', null); loadCode(); };
+
+// ---------- start ----------
+const saved = localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY);
+if (saved) tryLogin(saved, !!localStorage.getItem(TOKEN_KEY)); else $('#login').classList.remove('hidden');
+})();
+</script>
+</body>
+</html>
