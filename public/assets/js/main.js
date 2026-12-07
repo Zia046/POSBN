@@ -183,6 +183,147 @@
     });
   }
 
+  /* ---------- public comments, ratings, reactions and replies ---------- */
+  var cForm = $('[data-comment-form]'), cList = $('[data-comment-list]');
+  if (cForm && cList) {
+    var API = '/api/comments', OWNER = 'bn_owner_key';
+    var ownerKey = ''; try { ownerKey = localStorage.getItem(OWNER) || ''; } catch (e) {}
+    var rating = 0, cStatus = $('.form-status', cForm), cSubmit = $('button[type="submit"]', cForm);
+    var stars = $$('.cm-star', cForm), rateText = $('[data-rate-text]', cForm);
+    var labels = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+    var el = function (tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+    var cSay = function (box, cls, text) { box.hidden = false; box.className = 'form-status ' + cls; box.textContent = text; };
+    var starStr = function (n) { var r = Math.round(n); return '★★★★★'.slice(0, r) + '☆☆☆☆☆'.slice(0, 5 - r); };
+    var ago = function (t) {
+      var s = Math.max(1, Math.round((Date.now() - t) / 1000));
+      if (s < 60) return 'just now'; if (s < 3600) return Math.round(s / 60) + ' min ago';
+      if (s < 86400) return Math.round(s / 3600) + ' h ago'; if (s < 604800) return Math.round(s / 86400) + ' d ago';
+      return new Date(t).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+    };
+    var setRating = function (n) {
+      rating = n;
+      stars.forEach(function (b, i) { b.classList.toggle('on', i < n); b.setAttribute('aria-checked', i + 1 === n ? 'true' : 'false'); });
+      rateText.textContent = n ? n + ' / 5 – ' + labels[n] : 'Tap a star';
+    };
+    stars.forEach(function (b) { b.addEventListener('click', function () { setRating(+b.getAttribute('data-star')); }); });
+    var applyOwner = function () {
+      var on = !!ownerKey;
+      $('[data-name-field]', cForm).hidden = on; $('[data-rating-field]', cForm).hidden = on;
+      var ob = $('[data-owner-login]'); if (ob) ob.textContent = on ? 'Owner mode on (log out)' : 'Owner login';
+    };
+    var api = function (body) {
+      if (ownerKey) body.ownerKey = ownerKey;
+      return fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (d) { if (!r.ok) throw new Error(d.error || 'Something went wrong. Please try again.'); return d; }); });
+    };
+    var rememberName = function (n) { try { localStorage.setItem('bn_comment_name', n); } catch (e) {} };
+    try { $('#c-name').value = localStorage.getItem('bn_comment_name') || ''; } catch (e) {}
+
+    var reactBar = function (item, isReply) {
+      var bar = el('div', 'cm-actions');
+      [['like', '👍', 'Like'], ['dislike', '👎', 'Dislike']].forEach(function (k) {
+        var b = el('button', 'cm-react' + (item.mine === k[0] ? ' on' : ''));
+        b.type = 'button'; b.setAttribute('aria-pressed', item.mine === k[0] ? 'true' : 'false'); b.setAttribute('aria-label', k[2]);
+        b.appendChild(el('span', null, k[1])); b.appendChild(el('span', null, String(k[0] === 'like' ? item.likes : item.dislikes)));
+        b.addEventListener('click', function () {
+          b.disabled = true;
+          api({ action: 'react', id: item.id, value: item.mine === k[0] ? 'none' : k[0] }).then(render).catch(function (e) { alert(e.message); b.disabled = false; });
+        });
+        bar.appendChild(b);
+      });
+      if (!isReply) {
+        var rb = el('button', 'cm-reply-btn', 'Reply'); rb.type = 'button';
+        rb.addEventListener('click', function () { var f = bar.parentNode.querySelector('.cm-reply-form'); f.hidden = !f.hidden; if (!f.hidden) (f.querySelector('input:not([hidden])') || f.querySelector('textarea')).focus(); });
+        bar.appendChild(rb);
+      }
+      if (ownerKey) {
+        var db = el('button', 'cm-del', 'Delete'); db.type = 'button';
+        db.addEventListener('click', function () { if (confirm('Delete this ' + (isReply ? 'reply' : 'comment') + ' permanently?')) api({ action: 'delete', id: item.id }).then(render).catch(function (e) { alert(e.message); }); });
+        bar.appendChild(db);
+      }
+      return bar;
+    };
+    var who = function (item) {
+      var h = el('div', 'cm-who');
+      var av = el('span', 'cm-avatar' + (item.owner ? ' owner' : ''), (item.name || '?').charAt(0).toUpperCase());
+      h.appendChild(av);
+      var nm = el('div'); var line = el('strong', null, item.name);
+      if (item.owner) line.appendChild(el('span', 'cm-badge', 'Owner'));
+      nm.appendChild(line); nm.appendChild(el('span', 'cm-time', ago(item.createdAt)));
+      h.appendChild(nm);
+      if (item.rating) h.appendChild(el('span', 'cm-stars', starStr(item.rating)));
+      return h;
+    };
+    var replyForm = function (c) {
+      var f = el('form', 'cm-reply-form'); f.hidden = true; f.noValidate = true;
+      var name = el('input'); name.placeholder = 'Your name'; name.maxLength = 60; name.hidden = !!ownerKey;
+      try { name.value = localStorage.getItem('bn_comment_name') || ''; } catch (e) {}
+      var txt = el('textarea'); txt.rows = 2; txt.maxLength = 1000; txt.placeholder = 'Write a reply…';
+      var row = el('div', 'cm-reply-row'); var send = el('button', 'btn btn-primary', 'Post Reply'); send.type = 'submit';
+      var st = el('div', 'form-status'); st.hidden = true;
+      row.appendChild(send); f.appendChild(name); f.appendChild(txt); f.appendChild(row); f.appendChild(st);
+      f.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!ownerKey && !name.value.trim()) { cSay(st, 'err', 'Please enter your name.'); name.focus(); return; }
+        if (txt.value.trim().length < 2) { cSay(st, 'err', 'Please write a reply.'); txt.focus(); return; }
+        send.disabled = true;
+        api({ action: 'reply', parentId: c.id, name: name.value, text: txt.value })
+          .then(function (d) { rememberName(name.value.trim()); render(d); })
+          .catch(function (er) { cSay(st, 'err', er.message); send.disabled = false; });
+      });
+      return f;
+    };
+    function render(d) {
+      var s = d.summary || { average: 0, count: 0 };
+      var sum = $('[data-summary]');
+      $('.cm-avg', sum).textContent = s.count ? s.average.toFixed(1) : '–';
+      $('.cm-stars', sum).textContent = starStr(s.average || 0);
+      $('.cm-count', sum).textContent = s.count + (s.count === 1 ? ' rating' : ' ratings');
+      cList.innerHTML = '';
+      if (!d.comments || !d.comments.length) { cList.appendChild(el('p', 'cm-empty', 'No comments yet. Be the first to post one!')); return; }
+      d.comments.forEach(function (c) {
+        var card = el('article', 'cm-item'); card.id = 'c-' + c.id;
+        card.appendChild(who(c)); card.appendChild(el('p', 'cm-text', c.text)); card.appendChild(reactBar(c, false));
+        if (c.replies && c.replies.length) {
+          var rl = el('div', 'cm-replies');
+          c.replies.forEach(function (r) { var ri = el('div', 'cm-reply'); ri.appendChild(who(r)); ri.appendChild(el('p', 'cm-text', r.text)); ri.appendChild(reactBar(r, true)); rl.appendChild(ri); });
+          card.appendChild(rl);
+        }
+        card.appendChild(replyForm(c));
+        cList.appendChild(card);
+      });
+    }
+    var loadComments = function () {
+      fetch(API, { headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw new Error(); return r.json(); }).then(render)
+        .catch(function () { cList.innerHTML = ''; cList.appendChild(el('p', 'cm-empty', 'Comments could not be loaded right now. Please refresh the page.')); });
+    };
+    cForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = $('#c-name').value.trim(), text = $('#c-text').value.trim();
+      if (!ownerKey && !name) { cSay(cStatus, 'err', 'Please enter your name.'); $('#c-name').focus(); return; }
+      if (!ownerKey && !rating) { cSay(cStatus, 'err', 'Please give a rating from 1 to 5 stars.'); return; }
+      if (text.length < 2) { cSay(cStatus, 'err', 'Please write a comment.'); $('#c-text').focus(); return; }
+      cSubmit.disabled = true; cSubmit.classList.add('loading'); cSay(cStatus, 'ok', 'Posting…');
+      api({ action: 'comment', name: name, rating: rating, text: text, website: cForm.website.value })
+        .then(function (d) {
+          rememberName(name); $('#c-text').value = ''; setRating(0); render(d);
+          cSay(cStatus, 'ok', 'Thank you! Your comment has been posted.');
+          var sec = $('#comments'); if (sec) sec.scrollIntoView({ behavior: 'smooth' });
+        })
+        .catch(function (er) { cSay(cStatus, 'err', er.message); })
+        .then(function () { cSubmit.disabled = false; cSubmit.classList.remove('loading'); });
+    });
+    var ob = $('[data-owner-login]');
+    if (ob) ob.addEventListener('click', function () {
+      if (ownerKey) { ownerKey = ''; try { localStorage.removeItem(OWNER); } catch (e) {} applyOwner(); loadComments(); return; }
+      var k = prompt('Enter the owner key'); if (!k) return;
+      fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'checkOwner', ownerKey: k.trim() }) })
+        .then(function (r) { if (!r.ok) throw new Error(); ownerKey = k.trim(); try { localStorage.setItem(OWNER, ownerKey); } catch (e) {} applyOwner(); loadComments(); })
+        .catch(function () { alert('Wrong owner key.'); });
+    });
+    applyOwner(); loadComments();
+  }
+
   /* ---------- analytics events (only if Google Analytics is configured) ---------- */
   document.addEventListener('click', function (e) {
     var el = e.target.closest('[data-track]');

@@ -2,8 +2,16 @@
   "name": "burhan-nexus-website",
   "version": "1.0.0",
   "private": true,
-  "description": "Official website of Burhan Nexus (static site, no dependencies)",
+  "description": "Official website of Burhan Nexus (static site; one serverless function for public comments)",
   "type": "module",
-  "scripts": { "build": "node build.mjs", "start": "node build.mjs && npx serve dist" },
-  "engines": { "node": ">=18" }
+  "scripts": {
+    "build": "node build.mjs",
+    "start": "node build.mjs && npx serve dist"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
 }

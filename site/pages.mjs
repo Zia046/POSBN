@@ -1047,7 +1047,6 @@ export function hospitalPage(p) {
 //  CONTACT
 // =====================================================================
 export function contactPage() {
-  const formOn = cfg.form.mode === 'netlify';
   const cards = [
     html`<a class="card contact-card" href="${waLink()}" target="_blank" rel="noopener" data-track="whatsapp_click"><span class="icon-chip">${icon('whatsapp', { size: 24 })}</span><div><h3>WhatsApp</h3><p class="ltr">${contact.phoneDisplay}</p><span class="link-arrow">Chat now ${arrow}</span></div></a>`,
     html`<a class="card contact-card" href="${mailLink()}" data-track="email_click"><span class="icon-chip">${icon('mail', { size: 24 })}</span><div><h3>Email</h3><p class="ltr">${contact.email}</p><span class="link-arrow">Send an email ${arrow}</span></div></a>`,
@@ -1061,26 +1060,37 @@ ${pageHero({ eyebrow: 'Contact Us', title: 'Get in touch', text: 'Ask a question
     <div class="contact-cards">${cards}
       ${(contact.address || contact.hours) ? html`<div class="card"><h3>Visit / hours</h3>${contact.address ? html`<p>${contact.address}</p>` : ''}${contact.hours ? html`<p>${contact.hours}</p>` : ''}</div>` : ''}
     </div>
-    <div class="card form-card reveal">
-      <h2>Send us a message</h2>
-      ${formOn ? '' : html`<div class="notice notice-warn" role="note">${icon('info', { size: 20 })}<p><strong>The contact form is not connected yet.</strong> A contact service must be configured before this form can send messages. Please use WhatsApp or email above.</p></div>`}
-      <form name="contact" method="POST" ${formOn ? raw('data-netlify="true" netlify-honeypot="bot-field" data-live="1"') : raw('data-live="0"')} novalidate>
-        <input type="hidden" name="form-name" value="contact">
-        <p class="hp" aria-hidden="true"><label>Do not fill this out <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <div class="field"><label for="f-name">Full Name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
-        <div class="field-row">
-          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="f-phone">Phone Number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+    <div class="card form-card reveal" id="post-comment">
+      <h2>Post a comment</h2>
+      <p class="cm-sub">Share your feedback, ask a question or rate us. Comments are public and everyone can like, dislike and reply.</p>
+      <form class="cm-form" data-comment-form novalidate>
+        <p class="hp" aria-hidden="true"><label>Do not fill this out <input name="website" tabindex="-1" autocomplete="off"></label></p>
+        <div class="field" data-name-field><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" maxlength="60" required></div>
+        <div class="field" data-rating-field>
+          <label id="c-rate-l">Your rating</label>
+          <div class="cm-stars-input" role="radiogroup" aria-labelledby="c-rate-l">${[1, 2, 3, 4, 5].map((n) => html`<button type="button" class="cm-star" role="radio" aria-checked="false" aria-label="${n} star${n > 1 ? 's' : ''}" data-star="${n}">★</button>`)}<span class="cm-rate-text" data-rate-text>Tap a star</span></div>
         </div>
-        <div class="field"><label for="f-subject">Subject</label><input id="f-subject" name="subject" type="text" required></div>
-        <div class="field"><label for="f-message">Message</label><textarea id="f-message" name="message" rows="5" required></textarea></div>
-        <button class="btn btn-primary btn-lg" type="submit"${formOn ? '' : raw(' disabled')}><span class="btn-label">Send Message</span></button>
+        <div class="field"><label for="c-text">Comment</label><textarea id="c-text" name="text" rows="5" maxlength="1500" required></textarea></div>
+        <button class="btn btn-primary btn-lg" type="submit"><span class="btn-label">Post Comment</span></button>
         <div class="form-status" role="status" aria-live="polite" hidden></div>
       </form>
     </div>
   </div>
+</section>
+<section class="section section-alt" id="comments">
+  <div class="container narrow">
+    <div class="cm-head">
+      <div>
+        <h2>Comments &amp; Reviews</h2>
+        <p class="cm-sub">What people say about Burhan Nexus.</p>
+      </div>
+      <div class="cm-summary" data-summary aria-live="polite"><span class="cm-avg">–</span><span class="cm-stars" aria-hidden="true">☆☆☆☆☆</span><span class="cm-count">Loading…</span></div>
+    </div>
+    <div class="cm-list" data-comment-list><p class="cm-empty">Loading comments…</p></div>
+    <p class="cm-owner-link"><button type="button" class="linklike" data-owner-login>Owner login</button></p>
+  </div>
 </section>`;
-  return page({ path: '/contact/', title: 'Contact Us', description: 'Contact Burhan Nexus on WhatsApp, email or through the contact form.', body });
+  return page({ path: '/contact/', title: 'Contact Us', description: 'Contact Burhan Nexus on WhatsApp, email or phone, and read or post public comments and reviews.', body });
 }
 
 // =====================================================================
